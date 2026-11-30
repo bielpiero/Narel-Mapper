@@ -1,0 +1,276 @@
+{
+  "t": 4,
+  "prompt": "Añade dormitorio_1 de 4 por 4 metros al norte del salón.",
+  "intended_outcome_hypothesis": "accept",
+  "allowed_changes_annotation": [],
+  "seconds": 254.009,
+  "prior_state": {
+    "global_space": {
+      "name": "LaboratorioM3",
+      "width": 24.0,
+      "height": 24.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 3.0,
+        "position_y": 3.0,
+        "width": 5.0,
+        "height": 5.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 8.0,
+        "position_y": 3.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "llm_input": {
+    "current_map": {
+      "global_space": {
+        "name": "LaboratorioM3",
+        "width": 24.0,
+        "height": 24.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 3.0,
+          "position_y": 3.0,
+          "width": 5.0,
+          "height": 5.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 8.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "chat_history": "- User: Crea el espacio global LaboratorioM3, de 24 por 24 metros. Sin habitaciones inicialmente.\n- Assistant: He creado el espacio global **LaboratorioM3** con dimensiones de 24 x 24 metros.\n\n¿Te gustaría añadir o modificar algo más?\n- User: Crea salón de 5 por 5 metros con origen (3,3).\n- Assistant: He creado el **salón** con dimensiones de 5 x 5 metros en la posición (3, 3).\n\n¿Te gustaría añadir o modificar algo más?\n- User: Añade cocina de 4 por 4 metros inmediatamente al este del salón.\n- Assistant: He añadido la **cocina** con dimensiones de 4 x 4 metros, colocada al este del **salón**.\n\n¿Te gustaría añadir o modificar algo más? [Posicionadas automáticamente: cocina.] [Conexiones detectadas: salón↔cocina.]",
+    "message": "Añade dormitorio_1 de 4 por 4 metros al norte del salón.",
+    "overlap_warning": ""
+  },
+  "raw_llm_output": {
+    "agent_response": "He añadido el **dormitorio_1** con dimensiones de 4 x 4 metros, colocado al norte del **salón**.\n\n¿Te gustaría añadir o modificar algo más?",
+    "updated_map": {
+      "global_space": {
+        "name": "LaboratorioM3",
+        "width": 24.0,
+        "height": 24.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 3.0,
+          "position_y": 3.0,
+          "width": 5.0,
+          "height": 5.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 8.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        },
+        {
+          "name": "dormitorio_1",
+          "position_x": 0.0,
+          "position_y": 0.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "north",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "move_intents": null
+  },
+  "candidate_audit": {
+    "room_count": 3,
+    "pending_count": 0,
+    "connection_count": 1,
+    "issues": [
+      {
+        "type": "overlap",
+        "room_a": "salón",
+        "room_b": "dormitorio_1",
+        "intersection_m2": 1.0
+      }
+    ],
+    "issue_count": 1,
+    "geometry_valid_under_independent_checker": false
+  },
+  "backend_state": {
+    "global_space": {
+      "name": "LaboratorioM3",
+      "width": 24.0,
+      "height": 24.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 3.0,
+        "position_y": 3.0,
+        "width": 5.0,
+        "height": 5.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 8.0,
+        "position_y": 3.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      },
+      {
+        "name": "dormitorio_1",
+        "position_x": 3.0,
+        "position_y": 8.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "north",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      },
+      {
+        "origin_room": "salón",
+        "destination_room": "dormitorio_1",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "north",
+        "wall_offset": 2.0
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "post_layout_candidate": null,
+  "recorded_pre_turn_map": null,
+  "guard_decision": null,
+  "guard_validation_errors": [],
+  "backend_audit": {
+    "room_count": 3,
+    "pending_count": 0,
+    "connection_count": 2,
+    "issues": [],
+    "issue_count": 0,
+    "geometry_valid_under_independent_checker": true
+  },
+  "agent_response": "He añadido el **dormitorio_1** con dimensiones de 4 x 4 metros, colocado al norte del **salón**.\n\n¿Te gustaría añadir o modificar algo más? [Posicionadas automáticamente: dormitorio_1.] [Conexiones detectadas: salón↔dormitorio_1.]",
+  "unrelated_rooms_modified": [],
+  "NOTE": "Expected outcome is protocol design, not verified ground truth. Backend output is not guaranteed valid."
+}

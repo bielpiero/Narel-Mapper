@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-11-30T10:29:08.180947+00:00",
+  "git_revision": "a2cff172d89b9e477dc3e0c43f595b2b1f66946a",
+  "settings": {
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "temperature": 0.0,
+    "max_context_messages": 6,
+    "num_ctx": 6144
+  },
+  "note": "Pilot prompts; not historically recorded sessions. Independent auditor is not the backend validation."
+}

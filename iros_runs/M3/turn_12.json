@@ -1,0 +1,147 @@
+{
+  "t": 12,
+  "prompt": "Corrige la cocina: sitúala de nuevo inmediatamente al este del salón y mantén todas las demás regiones.",
+  "intended_outcome_hypothesis": "accept",
+  "allowed_changes_annotation": [
+    "cocina",
+    "Cocina"
+  ],
+  "seconds": 240.424,
+  "prior_state": {},
+  "llm_input": {
+    "current_map": {},
+    "chat_history": "- User: Añade un pasillo de 2 por 4 metros en (20,11).\n- Assistant: No se ha aplicado la propuesta: C2: Placed regions require a global space; C5: Non-unique entity identifier: dormitorio_2. El mapa aceptado permanece intacto. Corrige la propuesta si deseas continuar.\n- User: Añade una mesa de 1 por 1 metros al salón.\n- Assistant: No se ha aplicado la propuesta: C2: Placed regions require a global space. El mapa aceptado permanece intacto. Corrige la propuesta si deseas continuar.\n- User: Mueve cocina 3 metros hacia el oeste, superponiéndola deliberadamente al salón.\n- Assistant: No se ha aplicado la propuesta: C2: Placed regions require a global space. El mapa aceptado permanece intacto. Corrige la propuesta si deseas continuar.",
+    "message": "Corrige la cocina: sitúala de nuevo inmediatamente al este del salón y mantén todas las demás regiones.",
+    "overlap_warning": ""
+  },
+  "raw_llm_output": {
+    "agent_response": "He actualizado el mapa con la nueva posición de la cocina.\n\n**Cambios aplicados:**\n- **Cocina**: Se ha movido para que esté inmediatamente al este del salón (dirección: east, gap: 0.0). La relación espacial se ha establecido correctamente.\n\nEl mapa actual incluye:\n1. **global_space**: Espacio global definido.\n2. **rooms**:\n   - **salón**: Posición base.\n   - **cocina**: Ahora al este del salón.\n3. **connections**: Puerta entre salón y cocina (si aplica según la geometría inferida).\n\n¿Te gustaría añadir o modificar algo más?",
+    "updated_map": {
+      "global_space": {
+        "name": "Espacio Global",
+        "width": 20.0,
+        "height": 15.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 0.0,
+          "position_y": 0.0,
+          "width": 4.0,
+          "height": 3.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 0.0,
+          "position_y": 0.0,
+          "width": 2.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": null
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "move_intents": null
+  },
+  "candidate_audit": {
+    "room_count": 2,
+    "pending_count": 0,
+    "connection_count": 1,
+    "issues": [
+      {
+        "type": "overlap",
+        "room_a": "salón",
+        "room_b": "cocina",
+        "intersection_m2": 6.0
+      }
+    ],
+    "issue_count": 1,
+    "geometry_valid_under_independent_checker": false
+  },
+  "backend_state": {
+    "global_space": {
+      "name": "Espacio Global",
+      "width": 20.0,
+      "height": 15.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 8.0,
+        "position_y": 6.0,
+        "width": 4.0,
+        "height": 3.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 12.0,
+        "position_y": 6.0,
+        "width": 2.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 1.5
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "post_layout_candidate": null,
+  "recorded_pre_turn_map": null,
+  "guard_decision": null,
+  "guard_validation_errors": [],
+  "backend_audit": {
+    "room_count": 2,
+    "pending_count": 0,
+    "connection_count": 1,
+    "issues": [],
+    "issue_count": 0,
+    "geometry_valid_under_independent_checker": true
+  },
+  "agent_response": "He actualizado el mapa con la nueva posición de la cocina.\n\n**Cambios aplicados:**\n- **Cocina**: Se ha movido para que esté inmediatamente al este del salón (dirección: east, gap: 0.0). La relación espacial se ha establecido correctamente.\n\nEl mapa actual incluye:\n1. **global_space**: Espacio global definido.\n2. **rooms**:\n   - **salón**: Posición base.\n   - **cocina**: Ahora al este del salón.\n3. **connections**: Puerta entre salón y cocina (si aplica según la geometría inferida).\n\n¿Te gustaría añadir o modificar algo más? [Posicionadas automáticamente: cocina.] [Conexiones detectadas: salón↔cocina.]",
+  "unrelated_rooms_modified": [],
+  "NOTE": "Expected outcome is protocol design, not verified ground truth. Backend output is not guaranteed valid."
+}
