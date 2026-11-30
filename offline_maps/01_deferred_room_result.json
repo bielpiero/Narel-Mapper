@@ -1,0 +1,47 @@
+{
+  "record": {
+    "step": "01_deferred_room",
+    "decision": "defer",
+    "issues": [],
+    "rooms_before": 0,
+    "rooms_after": 0
+  },
+  "committed_map": {
+    "global_space": {
+      "name": "M4",
+      "width": 16,
+      "height": 16
+    },
+    "rooms": [],
+    "connections": [],
+    "pending_rooms": [
+      {
+        "name": "living_room",
+        "width": null,
+        "height": null,
+        "spatial_relation": null
+      }
+    ],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "candidate_map": {
+    "global_space": {
+      "name": "M4",
+      "width": 16,
+      "height": 16
+    },
+    "rooms": [],
+    "connections": [],
+    "pending_rooms": [
+      {
+        "name": "living_room",
+        "width": null,
+        "height": null,
+        "spatial_relation": null
+      }
+    ],
+    "pending_connections": [],
+    "blocked_connections": []
+  }
+}

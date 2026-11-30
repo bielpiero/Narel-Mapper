@@ -1,0 +1,40 @@
+{
+  "id": "M1",
+  "title": "Vivienda sencilla (3 habitaciones, 5 turnos)",
+  "provenance": "Newly drafted pilot prompts based on published descriptions; NOT the exact historical prompts, not experimental results.",
+  "turns": [
+    {
+      "prompt": "Define un espacio global llamado ViviendaM1 de 12 por 12 metros. No crees habitaciones todavía.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade un salón de 4 por 4 metros en la posición (1,1).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade una cocina de 3 por 4 metros inmediatamente al este del salón, sin separación.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade un dormitorio de 3 por 3 metros al norte del salón, sin separación.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Mueve el dormitorio 0.5 metros hacia el norte. No modifiques las demás habitaciones.",
+      "expected": "accept",
+      "allowed_changes": [
+        "dormitorio",
+        "Dormitorio"
+      ],
+      "capture_candidate": false
+    }
+  ]
+}

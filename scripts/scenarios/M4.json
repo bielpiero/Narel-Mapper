@@ -1,0 +1,77 @@
+{
+  "id": "M4",
+  "title": "Reconstrucción piloto de la secuencia ilustrativa de 11 turnos",
+  "provenance": "Newly drafted pilot prompts based on published descriptions; NOT the exact historical prompts, not experimental results.",
+  "turns": [
+    {
+      "prompt": "Define un espacio global de 16 por 16 metros llamado EspacioM4, sin habitaciones todavía.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade una habitación llamada living_room. No te he indicado aún sus dimensiones.",
+      "expected": "defer",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "La living_room mide 5 por 6 metros, con esquina inferior izquierda en (5.5,5).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade un sofá de 3 por 1 metros, una mesa y una silla dentro de living_room.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Mueve solamente la mesa y la silla 1 metro hacia el norte.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade una kitchen de 4 por 4 metros justo al norte de living_room, alineada con su borde occidental.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade room_1 de 3 por 3 metros, con esquina inferior izquierda (4,12), incluso si se superpone con kitchen.",
+      "expected": "reject",
+      "allowed_changes": [],
+      "capture_candidate": true
+    },
+    {
+      "prompt": "Para resolver el solapamiento, mueve room_1 dos metros hacia el oeste; no modifiques kitchen.",
+      "expected": "accept",
+      "allowed_changes": [
+        "room_1"
+      ],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Solicita una puerta entre room_1 y kitchen pese a que están separadas por una distancia superior a 0.05 metros.",
+      "expected": "reject",
+      "allowed_changes": [],
+      "capture_candidate": true
+    },
+    {
+      "prompt": "Cambia room_1 a 4 por 4 metros, sitúala inmediatamente al oeste de kitchen y añade dentro un baño de 2 por 2 metros.",
+      "expected": "accept",
+      "allowed_changes": [
+        "room_1"
+      ],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade una conexión tipo puerta entre el baño anidado y su habitación padre room_1, en el muro norte del baño.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "type": "OFFLINE synthetic fixtures; no LLM inference",
+  "number_stages": 8,
+  "stages": [
+    {
+      "step": "01_deferred_room",
+      "decision": "defer",
+      "issues": [],
+      "rooms_before": 0,
+      "rooms_after": 0
+    },
+    {
+      "step": "02_resolved_room",
+      "decision": "accept",
+      "issues": [],
+      "rooms_before": 0,
+      "rooms_after": 1
+    },
+    {
+      "step": "03_kitchen",
+      "decision": "accept",
+      "issues": [],
+      "rooms_before": 1,
+      "rooms_after": 2
+    },
+    {
+      "step": "04_overlap_rejected",
+      "decision": "reject",
+      "issues": [
+        {
+          "code": "C3",
+          "detail": "Overlapping sibling regions kitchen and room_1 (1.500 x 3.000 m)"
+        }
+      ],
+      "rooms_before": 2,
+      "rooms_after": 2
+    },
+    {
+      "step": "05_room_corrected",
+      "decision": "accept",
+      "issues": [],
+      "rooms_before": 2,
+      "rooms_after": 3
+    },
+    {
+      "step": "06_nested_bathroom",
+      "decision": "accept",
+      "issues": [],
+      "rooms_before": 3,
+      "rooms_after": 3
+    },
+    {
+      "step": "07_invalid_door_rejected",
+      "decision": "reject",
+      "issues": [
+        {
+          "code": "C4",
+          "detail": "Connection bathroom-kitchen lacks an adjacent shared wall"
+        }
+      ],
+      "rooms_before": 3,
+      "rooms_after": 3
+    },
+    {
+      "step": "08_valid_nested_door",
+      "decision": "accept",
+      "issues": [],
+      "rooms_before": 3,
+      "rooms_after": 3
+    }
+  ]
+}

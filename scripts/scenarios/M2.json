@@ -1,0 +1,55 @@
+{
+  "id": "M2",
+  "title": "Mapa intermedio (5 regiones incluyendo una anidada, 8 turnos)",
+  "provenance": "Newly drafted pilot prompts based on published descriptions; NOT the exact historical prompts, not experimental results.",
+  "turns": [
+    {
+      "prompt": "Define un espacio global llamado ViviendaM2 de 18 por 16 metros y no añadas habitaciones.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade un salón de 5 por 5 metros con esquina inferior izquierda en (3,3).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade un dormitorio, pero todavía no sé sus dimensiones.",
+      "expected": "defer",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "El dormitorio pendiente mide 4 por 4 metros y está inmediatamente al este del salón.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade una cocina de 3 por 3 metros directamente al norte del salón.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade un baño de 2 por 2 metros anidado dentro del dormitorio, en coordenadas locales (0.5,0.5).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade un pasillo de 2 por 4 metros con esquina inferior izquierda en (12,3).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade una mesa de 1 por 1 metros en el centro del salón. No muevas las otras regiones.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    }
+  ]
+}

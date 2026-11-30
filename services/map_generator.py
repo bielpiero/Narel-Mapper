@@ -76,7 +76,13 @@ def process_message(user_message: str) -> dict:
         logger.info("✅ Mensaje procesado")
         return {
             "agent_response": _graph_state["agent_response"],
-            "semantic_map": _graph_state["semantic_map"]
+            "semantic_map": _graph_state["semantic_map"],
+            "commit_decision": _graph_state.get("commit_decision"),
+            "validation_errors": copy.deepcopy(_graph_state.get("validation_errors", [])),
+            "last_candidate_map": copy.deepcopy(_graph_state.get("last_candidate_map")),
+            "last_pre_turn_map": copy.deepcopy(_graph_state.get("last_pre_turn_map")),
+            "last_raw_llm_candidate": copy.deepcopy(_graph_state.get("last_raw_llm_candidate")),
+            "last_llm_seconds": _graph_state.get("last_llm_seconds"),
         }
     except Exception as e:
         logger.error(f"❌ Error: {e}", exc_info=True)

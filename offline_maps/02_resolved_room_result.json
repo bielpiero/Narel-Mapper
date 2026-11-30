@@ -1,0 +1,57 @@
+{
+  "record": {
+    "step": "02_resolved_room",
+    "decision": "accept",
+    "issues": [],
+    "rooms_before": 0,
+    "rooms_after": 1
+  },
+  "committed_map": {
+    "global_space": {
+      "name": "M4",
+      "width": 16,
+      "height": 16
+    },
+    "rooms": [
+      {
+        "name": "living_room",
+        "position_x": 5.5,
+        "position_y": 5,
+        "width": 5,
+        "height": 6,
+        "orientation": 0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      }
+    ],
+    "connections": [],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "candidate_map": {
+    "global_space": {
+      "name": "M4",
+      "width": 16,
+      "height": 16
+    },
+    "rooms": [
+      {
+        "name": "living_room",
+        "position_x": 5.5,
+        "position_y": 5,
+        "width": 5,
+        "height": 6,
+        "orientation": 0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      }
+    ],
+    "connections": [],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  }
+}

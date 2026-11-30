@@ -1,4 +1,7 @@
 from typing import TypedDict, Optional
+import copy
+import json
+from services.commit_guard import reconcile_state as guarded_commit_node
 from functools import lru_cache
 from time import perf_counter
 from langgraph.graph import StateGraph, END
@@ -104,11 +107,21 @@ def llm_update_map(state: MapState):
     chain = _get_llm_chain()
     messages: list = state.get("messages") or []
     overlap_warning = _build_overlap_warning(state.get("overlapping_rooms") or [])
+    # Preserve a rejected *proposal* outside the accepted map for the next correction.
+    history_for_llm = _format_history(messages)
+    rejected = state.get("rejected_candidate")
+    if rejected:
+        compact = {"rooms": [{k: r.get(k) for k in ("name", "position_x", "position_y", "width", "height", "spatial_relation")}
+                             for r in rejected.get("rooms", [])],
+                   "pending_rooms": rejected.get("pending_rooms", [])}
+        history_for_llm += ("\nLAST REJECTED PROPOSAL (not committed; if the user corrects it, reconstruct a corrected "
+                            "room in updated_map rather than issuing move_intents for a room absent from the accepted state): "
+                            + json.dumps(compact, ensure_ascii=False)[:4000])
 
     llm_started = perf_counter()
     resultado = chain.invoke({
         "current_map": state.get("semantic_map") or {},
-        "chat_history": _format_history(messages),
+        "chat_history": history_for_llm,
         "message": state["user_input"],
         "overlap_warning": overlap_warning,
     })
@@ -130,7 +143,8 @@ def llm_update_map(state: MapState):
     previous_connections = list(previous_map.get("connections", []))
     previous_blocked = _normalize_blocked_pairs(previous_map.get("blocked_connections", []))
 
-    updated_map = resultado.updated_map.model_dump()
+    raw_llm_candidate = resultado.updated_map.model_dump()
+    updated_map = copy.deepcopy(raw_llm_candidate)
     updated_connections = list(updated_map.get("connections", []))
     updated_blocked = _normalize_blocked_pairs(updated_map.get("blocked_connections", []))
 
@@ -149,6 +163,9 @@ def llm_update_map(state: MapState):
         "messages": updated_messages,
         "move_intents": move_intents,
         "last_llm_seconds": llm_seconds,
+        "pre_turn_map": copy.deepcopy(previous_map),
+        "raw_llm_candidate": copy.deepcopy(raw_llm_candidate),
+        "clamped_move_rooms": [],
     }
 
 
@@ -405,6 +422,7 @@ def move_room_node(state: MapState) -> MapState:
         "semantic_map": semantic_map,
         "move_intents": None,
         "agent_response": agent_response,
+        "clamped_move_rooms": list(clamped_names),
     }
 
 
@@ -818,6 +836,7 @@ def auto_place_node(state: MapState) -> MapState:
         "messages": final_messages,
         "conflict_rooms": list(known_conflict_rooms),
         "overlapping_rooms": overlapping_pairs,
+        "clamped_move_rooms": sorted(set((state.get("clamped_move_rooms") or []) + clamped_names)),
     }
 
 
@@ -830,6 +849,7 @@ def create_map_graph():
     workflow.add_node("llm_update_map", llm_update_map)
     workflow.add_node("move_room_node", move_room_node)
     workflow.add_node("auto_place_node", auto_place_node)
+    workflow.add_node("guarded_commit", guarded_commit_node)
     workflow.set_entry_point("llm_update_map")
     workflow.add_conditional_edges(
         "llm_update_map",
@@ -839,5 +859,6 @@ def create_map_graph():
     # After move_room_node, always pass through auto_place_node so pending rooms
     # that were blocked by the old position can be retried automatically.
     workflow.add_edge("move_room_node", "auto_place_node")
-    workflow.add_edge("auto_place_node", END)
+    workflow.add_edge("auto_place_node", "guarded_commit")
+    workflow.add_edge("guarded_commit", END)
     return workflow.compile()

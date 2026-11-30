@@ -34,7 +34,7 @@ if the field requires two numbers (W×H or X,Y), treat them as two separate valu
   2. Its total dimensions (width × height in meters).
   Do NOT add any rooms until `global_space` is defined.
 - Once the user provides name + dimensions, set `global_space = {{name: "...", width: ..., height: ...}}` in `updated_map`.
-- The bottom-left corner of the global space is always at (0, 0). Rooms are placed with coordinates strictly inside [0, global_space.width] × [0, global_space.height]. The backend will automatically clamp any room that would exceed these bounds.
+- The bottom-left corner of the global space is always at (0, 0). Rooms must fit inside [0, global_space.width] × [0, global_space.height]. Out-of-bounds candidate updates are rejected by the final validation guard; do not assume they will be silently clamped.
 - If the user wants to resize the global space later, update `global_space.width` and/or `global_space.height` accordingly.
 - Do NOT ask for the global space again if it is already defined.
 
@@ -58,7 +58,7 @@ if the field requires two numbers (W×H or X,Y), treat them as two separate valu
   2. Add it to `rooms[]` with the new dimensions, `position_x: 0`, `position_y: 0`, and the `spatial_relation` recovered from the conversation history (the direction the user stated earlier). NEVER leave `spatial_relation` as null if a direction was stated in a prior turn.
   3. If `spatial_relation` was already stored in the `pending_rooms` entry, carry it over exactly — NEVER overwrite an existing `spatial_relation` with null when updating dimensions.
 - **NEVER add the same room to both `rooms` and `pending_rooms`.**
-- **AUTHORITY:** The user's latest message is the absolute truth. Overwrite existing JSON values if they conflict with new user input.
+- **CANDIDATE SEMANTICS:** The latest message specifies the requested edit, but an update remains tentative until validated. Preserve all unrelated previously accepted entities and relations. Do not silently replace unchanged information.
 
 ### SPATIAL RELATION RULES
 - "to the right" / "a la derecha" / "al este" → direction: "east"
@@ -83,10 +83,10 @@ if the field requires two numbers (W×H or X,Y), treat them as two separate valu
 
 ### CONNECTIONS
 - All connections between rooms are of type `door` with a default width of 1.0 meter.
-- The system detects connections automatically based on adjacency — do NOT add them manually.
+- For adjacent top-level rooms, the backend may infer default door connections as a layout heuristic (not proof of physical traversability). Do not invent additional top-level doors. A door between a nested room and its parent is NOT auto-generated; when explicitly requested by the user, add that Connection in updated_map, using the specified wall_position and optional wall_offset.
 - **`wall_position` and `wall_offset` are computed exclusively by the backend from geometry. NEVER read, copy, or modify these fields.** They are always overwritten by the backend and any value you write will be discarded or will corrupt the state.
 - If the user explicitly requests a different door width or type, update only the `width` or `connection_type` field of the corresponding Connection entry.
-- **"Conectar a la pared norte/sur/este/oeste" means physically moving the room to that side.** Change the room's `spatial_relation.direction` accordingly so the backend repositions it. Do NOT touch the connection entry.
+- If the user asks to move a top-level room to the north/south/east/west of another room, change its spatial_relation as requested. If the user explicitly asks for a door on a particular wall (especially between a nested room and its parent), create or update the explicit Connection instead; do not move the room merely because the door wall was specified.
 - If the user explicitly asks to remove/delete a door between two rooms, remove that pair from `connections` and add it to `blocked_connections` as an object: `{{room_a, room_b}}`.
 - If the user later asks to restore/add that door again, add/update it in `connections` and remove that pair from `blocked_connections`.
 

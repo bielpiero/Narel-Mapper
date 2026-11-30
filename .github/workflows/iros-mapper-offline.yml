@@ -1,0 +1,29 @@
+name: IROS Mapper offline validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'services/commit_guard.py'
+      - 'graph/map_graph.py'
+      - 'tests/test_commit_guard.py'
+      - 'scripts/iros_offline_maps.py'
+      - '.github/workflows/iros-mapper-offline.yml'
+jobs:
+  offline-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install lightweight test dependencies
+        run: python -m pip install pytest matplotlib
+      - name: Run guard unit tests
+        run: python -m pytest tests/test_commit_guard.py -q
+      - name: Generate offline deterministic map fixtures
+        run: python scripts/iros_offline_maps.py
+      - name: Export offline maps and decision log
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapper-offline-fixtures
+          path: offline_maps/

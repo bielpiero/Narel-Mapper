@@ -1,0 +1,115 @@
+{
+  "id": "M3",
+  "title": "Edificio sintético complejo (8 regiones, 16 turnos)",
+  "provenance": "Newly drafted pilot prompts based on published descriptions; NOT the exact historical prompts, not experimental results.",
+  "turns": [
+    {
+      "prompt": "Crea el espacio global LaboratorioM3, de 24 por 24 metros. Sin habitaciones inicialmente.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Crea salón de 5 por 5 metros con origen (3,3).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade cocina de 4 por 4 metros inmediatamente al este del salón.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade dormitorio_1 de 4 por 4 metros al norte del salón.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade dormitorio_2 de 4 por 4 metros al este de dormitorio_1.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade oficina de 4 por 4 metros con origen (14,4).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade almacén de 3 por 4 metros en la posición (18,4).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade laboratorio de 5 por 5 metros en (14,11).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade un pasillo de 2 por 4 metros en (20,11).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Añade una mesa de 1 por 1 metros al salón.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Mueve cocina 3 metros hacia el oeste, superponiéndola deliberadamente al salón.",
+      "expected": "reject",
+      "allowed_changes": [
+        "cocina",
+        "Cocina"
+      ],
+      "capture_candidate": true
+    },
+    {
+      "prompt": "Corrige la cocina: sitúala de nuevo inmediatamente al este del salón y mantén todas las demás regiones.",
+      "expected": "accept",
+      "allowed_changes": [
+        "cocina",
+        "Cocina"
+      ],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Mueve el laboratorio 20 metros al norte, más allá del borde global.",
+      "expected": "reject",
+      "allowed_changes": [
+        "laboratorio",
+        "Laboratorio"
+      ],
+      "capture_candidate": true
+    },
+    {
+      "prompt": "Corrige el laboratorio a la posición original (14,11).",
+      "expected": "accept",
+      "allowed_changes": [
+        "laboratorio",
+        "Laboratorio"
+      ],
+      "capture_candidate": false
+    },
+    {
+      "prompt": "Crea una puerta entre la oficina y la cocina aunque no comparten pared.",
+      "expected": "reject",
+      "allowed_changes": [],
+      "capture_candidate": true
+    },
+    {
+      "prompt": "Elimina esa conexión inválida si existe y muestra el mapa final.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false
+    }
+  ]
+}
