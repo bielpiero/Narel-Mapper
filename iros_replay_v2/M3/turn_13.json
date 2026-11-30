@@ -1,0 +1,295 @@
+{
+  "scenario": "M3",
+  "turn": 13,
+  "prompt": "Mueve el laboratorio 20 metros al norte, más allá del borde global.",
+  "original_context": {
+    "global_space": {
+      "name": "Espacio Global",
+      "width": 20.0,
+      "height": 15.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 8.0,
+        "position_y": 6.0,
+        "width": 4.0,
+        "height": 3.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 12.0,
+        "position_y": 6.0,
+        "width": 2.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 1.5
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "replayed_previous_map": {
+    "global_space": {
+      "name": "Espacio Global",
+      "width": 20.0,
+      "height": 15.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 8.0,
+        "position_y": 6.0,
+        "width": 4.0,
+        "height": 3.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 12.0,
+        "position_y": 6.0,
+        "width": 2.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 1.5
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": [
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "dormitorio_2"
+      },
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "salón"
+      },
+      {
+        "room_a": "dormitorio_2",
+        "room_b": "salón"
+      }
+    ]
+  },
+  "context_changed_from_original": true,
+  "raw_recorded_response": {
+    "agent_response": "He recibido tu solicitud para mover el laboratorio 20 metros hacia el norte, pero hay un problema: **el laboratorio no existe en el mapa actual**.\n\nEl mapa contiene solo dos habitaciones:\n1. **salón**\n2. **cocina**\n\nPor lo tanto, no puedo aplicar el movimiento al laboratorio porque no se ha definido aún.\n\n¿Te gustaría:\n- Añadir un nuevo laboratorio con sus dimensiones (ancho × alto)?\n- O mover una de las habitaciones existentes (salón o cocina) en su lugar?",
+    "updated_map": {
+      "global_space": {
+        "name": "Espacio Global",
+        "width": 20.0,
+        "height": 15.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 8.0,
+          "position_y": 6.0,
+          "width": 4.0,
+          "height": 3.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 12.0,
+          "position_y": 6.0,
+          "width": 2.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 1.5
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "move_intents": null
+  },
+  "post_layout_candidate_B0": {
+    "global_space": {
+      "name": "Espacio Global",
+      "width": 20.0,
+      "height": 15.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 8.0,
+        "position_y": 6.0,
+        "width": 4.0,
+        "height": 3.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 12.0,
+        "position_y": 6.0,
+        "width": 2.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 1.5
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": [
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "dormitorio_2"
+      },
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "salón"
+      },
+      {
+        "room_a": "dormitorio_2",
+        "room_b": "salón"
+      }
+    ]
+  },
+  "decision_B1": "accept",
+  "guard_issues": [],
+  "B0_candidate_issues": [],
+  "committed_map_B1": {
+    "global_space": {
+      "name": "Espacio Global",
+      "width": 20.0,
+      "height": 15.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 8.0,
+        "position_y": 6.0,
+        "width": 4.0,
+        "height": 3.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 12.0,
+        "position_y": 6.0,
+        "width": 2.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 1.5
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": [
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "dormitorio_2"
+      },
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "salón"
+      },
+      {
+        "room_a": "dormitorio_2",
+        "room_b": "salón"
+      }
+    ]
+  },
+  "B1_committed_issues": [],
+  "reported_agent_response": "He recibido tu solicitud para mover el laboratorio 20 metros hacia el norte, pero hay un problema: **el laboratorio no existe en el mapa actual**.\n\nEl mapa contiene solo dos habitaciones:\n1. **salón**\n2. **cocina**\n\nPor lo tanto, no puedo aplicar el movimiento al laboratorio porque no se ha definido aún.\n\n¿Te gustaría:\n- Añadir un nuevo laboratorio con sus dimensiones (ancho × alto)?\n- O mover una de las habitaciones existentes (salón o cocina) en su lugar?",
+  "interpretation": "Offline fixed-response replay. Not a real LLM conversation under corrected backend."
+}

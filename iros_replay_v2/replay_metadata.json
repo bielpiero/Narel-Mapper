@@ -1,0 +1,48 @@
+{
+  "kind": "offline fixed-response replay, NOT new Ollama inference",
+  "replay_backend_revision": "6ab47ff3638f31f6149f2bd2698b9a4f7523b82b",
+  "original_run_metadata": {
+    "created_utc": "2026-11-30T10:29:08.180947+00:00",
+    "git_revision": "a2cff172d89b9e477dc3e0c43f595b2b1f66946a",
+    "settings": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "temperature": 0.0,
+      "max_context_messages": 6,
+      "num_ctx": 6144
+    },
+    "note": "Pilot prompts; not historically recorded sessions. Independent auditor is not the backend validation."
+  },
+  "scenarios": [
+    {
+      "scenario": "M1",
+      "turns": 5,
+      "decisions_captured": 5,
+      "rejects_preserved": 0
+    },
+    {
+      "scenario": "M2",
+      "turns": 8,
+      "decisions_captured": 8,
+      "rejects_preserved": 2
+    },
+    {
+      "scenario": "M3",
+      "turns": 16,
+      "decisions_captured": 16,
+      "rejects_preserved": 5
+    },
+    {
+      "scenario": "M4",
+      "turns": 11,
+      "decisions_captured": 11,
+      "rejects_preserved": 6
+    }
+  ],
+  "count": 40,
+  "warnings": [
+    "Original responses were generated under an older state trajectory. If original_context_changed=True, the response may no longer correspond to the replayed state.",
+    "Expected outcomes annotated in scenario JSON are hypotheses, not adjudicated ground truth.",
+    "B0 here means post-layout fixed candidate committed without the additional guard, not a fully independent unguarded dialogue."
+  ]
+}

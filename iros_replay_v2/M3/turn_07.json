@@ -1,0 +1,177 @@
+{
+  "scenario": "M3",
+  "turn": 7,
+  "prompt": "Añade almacén de 3 por 4 metros en la posición (18,4).",
+  "original_context": {},
+  "replayed_previous_map": {
+    "global_space": {
+      "name": "LaboratorioM3",
+      "width": 24.0,
+      "height": 24.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 3.0,
+        "position_y": 3.0,
+        "width": 5.0,
+        "height": 5.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 8.0,
+        "position_y": 3.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      },
+      {
+        "name": "dormitorio_1",
+        "position_x": 3.0,
+        "position_y": 8.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "north",
+          "gap": 0.0
+        }
+      },
+      {
+        "name": "dormitorio_2",
+        "position_x": 7.0,
+        "position_y": 8.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "dormitorio_1",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      },
+      {
+        "origin_room": "salón",
+        "destination_room": "dormitorio_1",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "north",
+        "wall_offset": 2.0
+      },
+      {
+        "origin_room": "salón",
+        "destination_room": "dormitorio_2",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "north",
+        "wall_offset": 4.5
+      },
+      {
+        "origin_room": "dormitorio_1",
+        "destination_room": "dormitorio_2",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "context_changed_from_original": true,
+  "raw_recorded_response": {
+    "agent_response": "He añadido el **almacén** con dimensiones de 3 x 4 metros en la posición (18, 4).\n\n⚠️ **Error detectado:** La propuesta C3: Overlapping sibling regions almacén y dormitorio_2 (3.000 x 4.000 m) ha sido rechazada.\n\nEl mapa aceptado permanece intacto.\n\n¿Te gustaría añadir o modificar algo más? [Posicionadas automáticamente: almacén.] [Conexiones detectadas: salón↔dormitorio_1, salón↔dormitorio_2, dormitorio_1↔dormitorio_2.]",
+    "updated_map": {
+      "global_space": null,
+      "rooms": [],
+      "connections": [],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "move_intents": null
+  },
+  "post_layout_candidate_B0": {
+    "global_space": null,
+    "rooms": [],
+    "connections": [],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": [
+      {
+        "room_a": "cocina",
+        "room_b": "salón"
+      },
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "dormitorio_2"
+      },
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "salón"
+      },
+      {
+        "room_a": "dormitorio_2",
+        "room_b": "salón"
+      }
+    ]
+  },
+  "decision_B1": "accept",
+  "guard_issues": [],
+  "B0_candidate_issues": [],
+  "committed_map_B1": {
+    "global_space": null,
+    "rooms": [],
+    "connections": [],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": [
+      {
+        "room_a": "cocina",
+        "room_b": "salón"
+      },
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "dormitorio_2"
+      },
+      {
+        "room_a": "dormitorio_1",
+        "room_b": "salón"
+      },
+      {
+        "room_a": "dormitorio_2",
+        "room_b": "salón"
+      }
+    ]
+  },
+  "B1_committed_issues": [],
+  "reported_agent_response": "He añadido el **almacén** con dimensiones de 3 x 4 metros en la posición (18, 4).\n\n⚠️ **Error detectado:** La propuesta C3: Overlapping sibling regions almacén y dormitorio_2 (3.000 x 4.000 m) ha sido rechazada.\n\nEl mapa aceptado permanece intacto.\n\n¿Te gustaría añadir o modificar algo más? [Posicionadas automáticamente: almacén.] [Conexiones detectadas: salón↔dormitorio_1, salón↔dormitorio_2, dormitorio_1↔dormitorio_2.]",
+  "interpretation": "Offline fixed-response replay. Not a real LLM conversation under corrected backend."
+}

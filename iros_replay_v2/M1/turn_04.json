@@ -1,0 +1,317 @@
+{
+  "scenario": "M1",
+  "turn": 4,
+  "prompt": "Añade un dormitorio de 3 por 3 metros al norte del salón, sin separación.",
+  "original_context": {
+    "global_space": {
+      "name": "ViviendaM1",
+      "width": 12.0,
+      "height": 12.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 1.0,
+        "position_y": 1.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 5.0,
+        "position_y": 1.0,
+        "width": 3.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "replayed_previous_map": {
+    "global_space": {
+      "name": "ViviendaM1",
+      "width": 12.0,
+      "height": 12.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 1.0,
+        "position_y": 1.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 5.0,
+        "position_y": 1.0,
+        "width": 3.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "context_changed_from_original": false,
+  "raw_recorded_response": {
+    "agent_response": "He añadido el **dormitorio** con dimensiones de 3 x 3 metros, colocado al norte del salón sin separación.\n\n¿Te gustaría añadir o modificar algo más?",
+    "updated_map": {
+      "global_space": {
+        "name": "ViviendaM1",
+        "width": 12.0,
+        "height": 12.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 1.0,
+          "position_y": 1.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 5.0,
+          "position_y": 1.0,
+          "width": 3.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        },
+        {
+          "name": "dormitorio",
+          "position_x": 0.0,
+          "position_y": 0.0,
+          "width": 3.0,
+          "height": 3.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "north",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "move_intents": null
+  },
+  "post_layout_candidate_B0": {
+    "global_space": {
+      "name": "ViviendaM1",
+      "width": 12.0,
+      "height": 12.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 1.0,
+        "position_y": 1.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 5.0,
+        "position_y": 1.0,
+        "width": 3.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      },
+      {
+        "name": "dormitorio",
+        "position_x": 1.0,
+        "position_y": 5.0,
+        "width": 3.0,
+        "height": 3.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "north",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      },
+      {
+        "origin_room": "salón",
+        "destination_room": "dormitorio",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "north",
+        "wall_offset": 1.5
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "decision_B1": "accept",
+  "guard_issues": [],
+  "B0_candidate_issues": [],
+  "committed_map_B1": {
+    "global_space": {
+      "name": "ViviendaM1",
+      "width": 12.0,
+      "height": 12.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 1.0,
+        "position_y": 1.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 5.0,
+        "position_y": 1.0,
+        "width": 3.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      },
+      {
+        "name": "dormitorio",
+        "position_x": 1.0,
+        "position_y": 5.0,
+        "width": 3.0,
+        "height": 3.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "north",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      },
+      {
+        "origin_room": "salón",
+        "destination_room": "dormitorio",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "north",
+        "wall_offset": 1.5
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "B1_committed_issues": [],
+  "reported_agent_response": "He añadido el **dormitorio** con dimensiones de 3 x 3 metros, colocado al norte del salón sin separación.\n\n¿Te gustaría añadir o modificar algo más? [Posicionadas automáticamente: dormitorio.] [Conexiones detectadas: salón↔dormitorio.]",
+  "interpretation": "Offline fixed-response replay. Not a real LLM conversation under corrected backend."
+}
