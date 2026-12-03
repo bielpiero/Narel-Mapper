@@ -1,7 +1,7 @@
 {
   "run": 1,
   "turn": 7,
-  "elapsed_s": 0.004,
+  "elapsed_s": 0.007,
   "llm_seconds": 0.0,
   "decision": "accept",
   "expected_decision_hypothesis": "accept",

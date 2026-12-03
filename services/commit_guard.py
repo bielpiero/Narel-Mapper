@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from math import isfinite
 from typing import Any
 from services.extended_validation import validate_objects, validate_edit_scope
+from services.fase11_checks import validate_clearances, validate_scope_fase11
 
 OVERLAP_TOL = 1e-3
 CONNECTION_TOL = 0.05
@@ -217,6 +218,7 @@ def validate_map(candidate: dict | None) -> list[ValidationIssue]:
                     err("C4", f"Passage {a}-{b} falls outside shared wall segment")
 
     issues.extend(ValidationIssue(e.code, e.detail) for e in validate_objects(m))
+    issues.extend(ValidationIssue(e.code, e.detail) for e in validate_clearances(m))
     return issues
 
 
@@ -226,7 +228,7 @@ def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candi
     after = deepcopy(candidate_map or {})
     issues = validate_map(after)
     if authorization is not None:
-        issues.extend(ValidationIssue(e.code, e.detail) for e in validate_edit_scope(before, after, authorization))
+        issues.extend(ValidationIssue(e.code, e.detail) for e in validate_scope_fase11(before, after, authorization))
     # Detect explicit passage requests silently discarded by the geometry
     # backend. A structurally valid resulting map is NOT sufficient evidence
     # that the user's requested edit was actually applied.
@@ -259,7 +261,7 @@ def reconcile_state(state: dict) -> dict:
     """LangGraph last node: validate candidate and replace any invalid state atomically."""
     clamps = state.get("clamped_move_rooms") or []
     forced = [{"code":"C2", "detail":f"Requested coordinates for {name} were clamped; rejecting rather than silently changing the request"} for name in clamps]
-    result = apply_guard(state.get("pre_turn_map"), state.get("semantic_map"), state.get("raw_llm_candidate"), forced_errors=forced)
+    result = apply_guard(state.get("pre_turn_map"), state.get("semantic_map"), state.get("raw_llm_candidate"), forced_errors=forced, authorization=state.get("edit_authorization"))
     decision = result["decision"]
     # Don't let an invalid new proposal silently become the active spatial map.
     rejected = result["candidate_map"] if decision == "reject" else None

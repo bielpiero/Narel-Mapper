@@ -13,6 +13,7 @@ from utils.llm_factory import LLMFactory
 
 class MapState(TypedDict):
     user_input: str
+    edit_authorization: Optional[dict]
     semantic_map: Optional[SemanticMap]
     agent_response: Optional[str]
     messages: list

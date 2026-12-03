@@ -55,7 +55,7 @@ def get_graph():
     return _graph
 
 
-def process_message(user_message: str) -> dict:
+def process_message(user_message: str, authorization: dict | None = None) -> dict:
     """
     Procesa un mensaje del usuario a través del grafo.
     Returns: Dict con 'agent_response' y 'semantic_map'
@@ -68,6 +68,8 @@ def process_message(user_message: str) -> dict:
     # NAREL_INCREMENTAL_MODE_V1
     from os import getenv
     if getenv("MAPPER_MODE", "legacy").strip().lower() == "incremental":
+        if authorization is not None:
+            return {"agent_response": "Protección de ediciones Fase 1.1 disponible solo en modo legacy. Cambia MAPPER_MODE=legacy o desactiva la protección para usar incremental.", "semantic_map": _graph_state.get("semantic_map"), "commit_decision": "reject", "validation_errors": [{"code":"E0", "detail":"La autorización explícita no está integrada en incremental"}]}
         from services.incremental_mapper import process_incremental_message
         _history.append(copy.deepcopy(_graph_state))
         _redo_stack.clear()
@@ -87,6 +89,8 @@ def process_message(user_message: str) -> dict:
     _redo_stack.clear()
 
     _graph_state["user_input"] = user_message
+    # NAREL_FASE11_EDIT_SCOPE
+    _graph_state["edit_authorization"] = copy.deepcopy(authorization)
 
     try:
         _graph_state = get_graph().invoke(_graph_state)

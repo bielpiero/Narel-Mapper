@@ -150,6 +150,29 @@ def main():
             st.session_state.messages_redo = []
             st.rerun()
 
+        # NAREL_FASE11_EDIT_SCOPE
+        st.subheader("Control de modificaciones")
+        st.caption("Selecciona qué entidades existentes puede cambiar esta petición. Las nuevas entidades se permiten por separado.")
+        st.checkbox("Proteger las entidades existentes", value=True, key="fase11_protect")
+        existing_rooms = []
+        existing_objects = []
+        def _collect_scopes(items):
+            for rr in items or []:
+                if isinstance(rr, dict):
+                    if isinstance(rr.get('name'), str):
+                        existing_rooms.append(rr['name'])
+                    for oo in rr.get('objects') or []:
+                        if isinstance(oo, dict) and isinstance(oo.get('object_id'), str):
+                            existing_objects.append(oo['object_id'])
+                    _collect_scopes(rr.get('nested_rooms') or [])
+        _collect_scopes((st.session_state.current_map or {}).get('rooms') or [])
+        room_scope = st.multiselect('Permitir editar habitaciones', sorted(set(existing_rooms)), key='fase11_rooms')
+        obj_scope = st.multiselect('Permitir editar objetos', sorted(set(existing_objects)), key='fase11_objects')
+        st.checkbox('Permitir crear habitaciones', value=True, key='fase11_new_rooms')
+        st.checkbox('Permitir crear objetos', value=True, key='fase11_new_objects')
+        st.checkbox('Permitir modificar conexiones', value=True, key='fase11_connections')
+        st.checkbox('Permitir editar espacio global', value=True, key='fase11_global')
+        st.checkbox('Permitir registrar pendientes', value=True, key='fase11_pending')
         st.checkbox("Mostrar detalles de errores", key="show_debug_details")
         st.divider()
 
@@ -226,7 +249,19 @@ def main():
         with st.chat_message("assistant"):
             with st.spinner("Procesando..."):
                 try:
-                    result = process_message(prompt)
+                    # NAREL_FASE11_EDIT_SCOPE
+                    authorization = None
+                    if st.session_state.get('fase11_protect', True):
+                        authorization = {
+                            'rooms': list(room_scope),
+                            'objects': list(obj_scope),
+                            'allow_new_rooms': st.session_state.get('fase11_new_rooms', True),
+                            'allow_new_objects': st.session_state.get('fase11_new_objects', True),
+                            'connections': st.session_state.get('fase11_connections', True),
+                            'global_space': st.session_state.get('fase11_global', True),
+                            'pending': st.session_state.get('fase11_pending', True),
+                        }
+                    result = process_message(prompt, authorization=authorization)
                     _persist_backend_runtime()
                     response = result["agent_response"]
                     st.session_state.current_map = result["semantic_map"]
