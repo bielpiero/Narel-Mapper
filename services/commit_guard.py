@@ -13,6 +13,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from math import isfinite
 from typing import Any
+from services.extended_validation import validate_objects, validate_edit_scope
 
 OVERLAP_TOL = 1e-3
 CONNECTION_TOL = 0.05
@@ -215,14 +216,17 @@ def validate_map(candidate: dict | None) -> list[ValidationIssue]:
                 if center-width/2 < lo-CONNECTION_TOL or center+width/2 > hi+CONNECTION_TOL:
                     err("C4", f"Passage {a}-{b} falls outside shared wall segment")
 
+    issues.extend(ValidationIssue(e.code, e.detail) for e in validate_objects(m))
     return issues
 
 
-def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candidate: dict | None = None, forced_errors: list[dict] | None = None) -> dict[str, Any]:
+def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candidate: dict | None = None, forced_errors: list[dict] | None = None, authorization: dict | None = None) -> dict[str, Any]:
     """Atomic commit decision, returning all evidence needed for paired B0/B1 replay."""
     before = deepcopy(previous_map or {})
     after = deepcopy(candidate_map or {})
     issues = validate_map(after)
+    if authorization is not None:
+        issues.extend(ValidationIssue(e.code, e.detail) for e in validate_edit_scope(before, after, authorization))
     # Detect explicit passage requests silently discarded by the geometry
     # backend. A structurally valid resulting map is NOT sufficient evidence
     # that the user's requested edit was actually applied.
