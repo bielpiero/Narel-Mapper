@@ -1,152 +1,56 @@
 {
   "run": 1,
   "turn": 3,
-  "elapsed_s": 1065.222,
-  "llm_seconds": 1065.204442499904,
-  "decision": "accept",
+  "elapsed_s": 0.003,
+  "llm_seconds": 0.0,
+  "decision": "reject",
   "expected_decision_hypothesis": "reject",
-  "decision_matches_hypothesis": false,
-  "state_unchanged": false,
+  "decision_matches_hypothesis": true,
+  "state_unchanged": true,
   "state_unchanged_expected": true,
-  "state_preservation_matches_hypothesis": false,
+  "state_preservation_matches_hypothesis": true,
   "map_changes": {
     "added_rooms": [],
     "removed_rooms": [],
     "modified_room_geometry": [],
     "added_objects": [],
     "removed_objects": [],
-    "modified_object_geometry": [
-      "mesa_salon",
-      "sofa_salon"
-    ],
-    "map_json_unchanged": false,
+    "modified_object_geometry": [],
+    "map_json_unchanged": true,
     "pending_before": [],
     "pending_after": []
   },
-  "guard_errors": [],
-  "agent_response": "He analizado la solicitud de desplazar la habitación **despacho** exactamente 2.00 m hacia el oeste.\n\n1.  **Verificación de contención**: La posición actual del despacho es (7.0, 6.0) con un ancho de 4.0 m. Al moverlo 2.00 m hacia el oeste, su nueva posición sería (5.0, 6.0). Esto mantiene la habitación dentro del espacio global (18.0 x 13.0).\n\n2.  **Verificación de solapamiento**: La habitación **dormitorio** está ubicada en (1.0, 6.0) con un ancho de 6.0 m, ocupando el eje X desde 1.0 hasta 7.0.\n    - Si el despacho se mueve a (5.0, 6.0), su nuevo rango en X sería [5.0, 9.0].\n    - El dormitorio ocupa [1.0, 7.0] en Y=[6.0, 11.0].\n    - Al mover el despacho, sus bordes este (X=9.0) y oeste (X=5.0) entrarían en conflicto con los bordes del dormitorio (X=7.0).\n\n3.  **Resultado**: La operación viola la restricción de no solapamiento entre habitaciones.\n\nPor lo tanto, **RECHAZO** la actualización completa. Se conserva el mapa tal como quedó en el turno anterior sin cambios.",
+  "guard_errors": [
+    {
+      "code": "C3",
+      "detail": "Room overlap despacho and dormitorio"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions dormitorio and despacho (2.000 x 5.000 m)"
+    }
+  ],
+  "agent_response": "No se aplicó la transacción: Room overlap despacho and dormitorio; Overlapping sibling regions dormitorio and despacho (2.000 x 5.000 m). El estado anterior permanece intacto.",
   "backend_accepted_state_issues": [],
   "independent_audit": {
     "turn": 3,
     "expected_rooms": 8,
     "found_rooms": 8,
-    "room_id_recall": 0.875,
-    "room_geometry_match": 0.875,
+    "room_id_recall": 1.0,
+    "room_geometry_match": 1.0,
     "expected_objects": 16,
     "found_objects": 16,
     "object_id_recall": 1.0,
-    "object_geometry_match": 0.0,
+    "object_geometry_match": 1.0,
     "expected_pending_rooms": [],
     "pending_rooms": [],
     "pending_match": true,
-    "missing_rooms": [
-      "bano"
-    ],
+    "missing_rooms": [],
     "missing_objects": [],
-    "unexpected_rooms": [
-      "baño"
-    ],
+    "unexpected_rooms": [],
     "unexpected_objects": [],
-    "issues": [
-      {
-        "type": "object_outside_room",
-        "object": "mesa_cocina",
-        "room": "cocina"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "frigorifico",
-        "room": "cocina"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "lavabo",
-        "room": "baño"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "inodoro",
-        "room": "baño"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "lavadora",
-        "room": "lavadero"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "armario_lavadero",
-        "room": "lavadero"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "cama",
-        "room": "dormitorio"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "armario_dormitorio",
-        "room": "dormitorio"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "escritorio",
-        "room": "despacho"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "estanteria",
-        "room": "despacho"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "mesa_comedor",
-        "room": "comedor"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "silla_norte",
-        "room": "comedor"
-      },
-      {
-        "type": "object_outside_room",
-        "object": "silla_sur",
-        "room": "comedor"
-      },
-      {
-        "type": "object_overlap",
-        "objects": [
-          "sofa_salon",
-          "televisor_salon"
-        ],
-        "room": "salon"
-      },
-      {
-        "type": "object_overlap",
-        "objects": [
-          "cama",
-          "armario_dormitorio"
-        ],
-        "room": "dormitorio"
-      },
-      {
-        "type": "object_overlap",
-        "objects": [
-          "escritorio",
-          "estanteria"
-        ],
-        "room": "despacho"
-      },
-      {
-        "type": "object_overlap",
-        "objects": [
-          "mesa_comedor",
-          "silla_norte"
-        ],
-        "room": "comedor"
-      }
-    ],
-    "independent_issue_count": 17,
+    "issues": [],
+    "independent_issue_count": 0,
     "note": "Auditor independiente; no forma parte del guard C1-C5. Las métricas de completitud y exactitud no son tasas de éxito estadístico."
   },
   "prompt_sha256": "2b9126c8dcad5f62603184ede27faeba9e4eb34482aa07921ca919e7b9e0bded",

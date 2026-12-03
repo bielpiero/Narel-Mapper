@@ -1,0 +1,55 @@
+{
+  "run": 1,
+  "turn": 8,
+  "elapsed_s": 0.005,
+  "llm_seconds": 0.0,
+  "decision": "reject",
+  "expected_decision_hypothesis": "reject",
+  "decision_matches_hypothesis": true,
+  "state_unchanged": true,
+  "state_unchanged_expected": true,
+  "state_preservation_matches_hypothesis": true,
+  "map_changes": {
+    "added_rooms": [],
+    "removed_rooms": [],
+    "modified_room_geometry": [],
+    "added_objects": [],
+    "removed_objects": [],
+    "modified_object_geometry": [],
+    "map_json_unchanged": true,
+    "pending_before": [],
+    "pending_after": []
+  },
+  "guard_errors": [
+    {
+      "code": "OPERATION",
+      "detail": "Rooms 'dormitorio' and 'lavadero' do not share a wall large enough for a 1 m passage"
+    }
+  ],
+  "agent_response": "No se aplicó la transacción: Rooms 'dormitorio' and 'lavadero' do not share a wall large enough for a 1 m passage. El estado anterior permanece intacto.",
+  "backend_accepted_state_issues": [],
+  "independent_audit": {
+    "turn": 8,
+    "expected_rooms": 9,
+    "found_rooms": 9,
+    "room_id_recall": 1.0,
+    "room_geometry_match": 1.0,
+    "expected_objects": 17,
+    "found_objects": 17,
+    "object_id_recall": 1.0,
+    "object_geometry_match": 1.0,
+    "expected_pending_rooms": [],
+    "pending_rooms": [],
+    "pending_match": true,
+    "missing_rooms": [],
+    "missing_objects": [],
+    "unexpected_rooms": [],
+    "unexpected_objects": [],
+    "issues": [],
+    "independent_issue_count": 0,
+    "note": "Auditor independiente; no forma parte del guard C1-C5. Las métricas de completitud y exactitud no son tasas de éxito estadístico."
+  },
+  "prompt_sha256": "78e75b8d23ae0a80837bcf78f3c4028c6fce91a999f63c14644be27c3433a2bd",
+  "fatal_error": false,
+  "note": "Expected decision is a protocol hypothesis. Actual validity and fidelity must be independently assessed."
+}

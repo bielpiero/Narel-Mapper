@@ -65,6 +65,23 @@ def process_message(user_message: str) -> dict:
     if not user_message or not user_message.strip():
         return {"agent_response": "Por favor, envía un mensaje válido.", "semantic_map": _graph_state["semantic_map"]}
 
+    # NAREL_INCREMENTAL_MODE_V1
+    from os import getenv
+    if getenv("MAPPER_MODE", "legacy").strip().lower() == "incremental":
+        from services.incremental_mapper import process_incremental_message
+        _history.append(copy.deepcopy(_graph_state))
+        _redo_stack.clear()
+        try:
+            _graph_state, incremental_result = process_incremental_message(_graph_state, user_message)
+            return incremental_result
+        except Exception as exc:
+            logger.error("Incremental mapper error: %s", exc, exc_info=True)
+            _history.pop()
+            return {"agent_response": f"Incremental pipeline failed: {exc}",
+                    "semantic_map": _graph_state.get("semantic_map"),
+                    "commit_decision": "error",
+                    "validation_errors": [{"code": "RUNTIME", "detail": str(exc)}]}
+
     # Guardar snapshot antes de modificar y limpiar redo al tomar un camino nuevo
     _history.append(copy.deepcopy(_graph_state))
     _redo_stack.clear()

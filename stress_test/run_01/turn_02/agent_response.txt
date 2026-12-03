@@ -1,10 +1,1 @@
-He actualizado el mapa **ViviendaStress01** aplicando las cuatro modificaciones solicitadas sin alterar la estructura de habitaciones ni las conexiones.
-
-1.  **Mesa salon**: Desplazada 0.40 m hacia el este (delta_x = +0.40).
-2.  **Sofa salon**: Desplazada 0.30 m hacia el norte (delta_y = +0.30).
-3.  **Frigorífico**: Movido a la esquina noroeste de la cocina, con un margen de 0.10 m respecto a la pared oeste y pegado a la pared norte.
-4.  **Mesa comedor**: Ampliada de 2.00 m a 2.40 m de ancho, manteniendo su centro geométrico y altura de 1.00 m.
-
-El estado del mapa se ha actualizado conservando todos los demás objetos en sus posiciones originales.
-
-¿Te gustaría añadir o modificar algo más?
+Operaciones métricas interpretadas para validación.

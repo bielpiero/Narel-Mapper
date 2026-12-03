@@ -460,9 +460,17 @@ def main() -> int:
     parser.add_argument("--dry-run",action="store_true",help="Generar protocolo y referencias sin llamar al LLM")
     parser.add_argument("--no-images",action="store_true",help="No generar mapas PNG")
     parser.add_argument("--render-only",action="store_true",help="Regenerar las imágenes de los JSON existentes sin Ollama")
+    parser.add_argument("--mapper-mode",choices=("legacy","incremental"),default=None,
+                        help="Elegir modo sin modificar .env (el valor por defecto usa MAPPER_MODE)")
+    parser.add_argument("--max-turns",type=int,default=N_TURNS,
+                        help="Ejecutar sólo los primeros N turnos para prueba rápida (1-9)")
     args=parser.parse_args()
+    if args.mapper_mode is not None:
+        os.environ["MAPPER_MODE"] = args.mapper_mode
     if args.runs<1:
         parser.error("--runs debe ser >= 1")
+    if not 1 <= args.max_turns <= N_TURNS:
+        parser.error("--max-turns debe estar entre 1 y 9")
     repo=args.repo.resolve()
     out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
@@ -490,12 +498,13 @@ def main() -> int:
     model=getattr(settings,{"ollama":"OLLAMA_MODEL","openai":"OPENAI_MODEL","gemini":"GEMINI_MODEL"}.get(provider,"OLLAMA_MODEL"),"unknown")
     metadata={
         "created_utc":datetime.now(timezone.utc).isoformat(),
+        "mapper_mode":os.getenv("MAPPER_MODE","legacy"),
         "repository_revision":revision(repo),
         "provider":provider,"model":model,"temperature":settings.LLM_TEMPERATURE,
         "context_messages":settings.MAX_CONTEXT_MESSAGES,
         "memory_messages":settings.MAX_MEMORY_MESSAGES,
         "ollama_num_ctx":settings.OLLAMA_NUM_CTX if provider=="ollama" else None,
-        "scenario":"ViviendaStress01","turns":N_TURNS,"expected_rooms_final":9,"expected_objects_final":17,
+        "scenario":"ViviendaStress01","turns":args.max_turns,"expected_rooms_final":9,"expected_objects_final":17,
         "reference_status":"Independent hypotheses, not observed outcomes",
         "prompt_sha256":[hashlib.sha256(p.encode("utf-8")).hexdigest() for p in TURNS],
         "prompt_policy":"Language task only. The first prompt omits the NAREL-specific JSON format paragraph. NAREL applies its own SemanticMap schema.",
@@ -508,7 +517,7 @@ def main() -> int:
         run_dir=out/f"run_{run_i:02d}"
         run_dir.mkdir(exist_ok=True)
         map_generator.reset_state()
-        for t,prompt in enumerate(TURNS,1):
+        for t,prompt in enumerate(TURNS[:args.max_turns],1):
             turn_dir=run_dir/f"turn_{t:02d}"
             turn_dir.mkdir(exist_ok=True)
             before=as_json(map_generator.get_runtime_snapshot()["graph_state"].get("semantic_map") or {})
@@ -584,6 +593,10 @@ def main() -> int:
                   f"objects {row['found_objects']}/{row['expected_objects']} | "
                   f"object_geom {row['object_geometry_match']:.2f} | "
                   f"independent issues {row['independent_issues']} | {elapsed:.2f}s",flush=True)
+            if decision == "reject" and validation:
+                for error in validation[:6]:
+                    if isinstance(error, dict):
+                        print(f"    DIAGNÓSTICO {error.get('code','ERROR')}: {error.get('detail','')}", flush=True)
             if event["fatal_error"]:
                 had_error=True
                 print(f"ERROR en turno {t}. Consultar {turn_dir/'result.json'}. Se interrumpe esta ejecución.",file=sys.stderr)

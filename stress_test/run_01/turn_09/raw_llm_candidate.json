@@ -1,0 +1,36 @@
+{
+  "plans": [
+    {
+      "agent_response": "Se proporciona el estado persistente.",
+      "operations": [
+        {
+          "op": "report",
+          "entity_id": null,
+          "room": null,
+          "parent": null,
+          "reference": null,
+          "direction": null,
+          "gap": null,
+          "x": null,
+          "y": null,
+          "dx": null,
+          "dy": null,
+          "width": null,
+          "height": null,
+          "anchor": null,
+          "margin_x": null,
+          "margin_y": null,
+          "keep_center": null,
+          "object_class": null,
+          "traversable": null,
+          "shape": null,
+          "orientation": null,
+          "destination": null,
+          "connection_type": null
+        }
+      ],
+      "unresolved": [],
+      "interpreter": "deterministic_edit"
+    }
+  ]
+}

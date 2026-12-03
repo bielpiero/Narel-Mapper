@@ -1,6 +1,7 @@
 {
-  "created_utc": "2026-12-03T12:52:39.696088+00:00",
-  "repository_revision": "b161f3521660e50ba1f655b9887ca35dd6557752",
+  "created_utc": "2026-12-03T21:48:41.137325+00:00",
+  "mapper_mode": "incremental",
+  "repository_revision": "7c8777f167ae748ea28470913dc2c5a61cbef66f",
   "provider": "ollama",
   "model": "qwen3.5:4b",
   "temperature": 0.0,

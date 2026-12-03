@@ -15,21 +15,21 @@
       "objects": [
         {
           "object_id": "mesa_salon",
-          "object_class": "table",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 2.0,
-          "position_y": 2.3,
-          "width": 2.4,
+          "position_x": 2.6,
+          "position_y": 2.2,
+          "width": 1.6,
           "height": 0.6,
           "shape": "rectangle",
           "orientation": 0.0
         },
         {
           "object_id": "sofa_salon",
-          "object_class": "sofa",
+          "object_class": "object",
           "navigable": false,
           "position_x": 1.8,
-          "position_y": 3.7,
+          "position_y": 0.8999999999999999,
           "width": 2.4,
           "height": 0.9,
           "shape": "rectangle",
@@ -37,10 +37,10 @@
         },
         {
           "object_id": "televisor_salon",
-          "object_class": "tv",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 1.8,
-          "position_y": 4.5,
+          "position_x": 2.4,
+          "position_y": 4.8,
           "width": 1.2,
           "height": 0.2,
           "shape": "rectangle",
@@ -60,9 +60,9 @@
       "objects": [
         {
           "object_id": "mesa_cocina",
-          "object_class": "table",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 8.6,
+          "position_x": 1.4,
           "position_y": 2.1,
           "width": 1.2,
           "height": 0.8,
@@ -71,10 +71,10 @@
         },
         {
           "object_id": "frigorifico",
-          "object_class": "refrigerator",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 6.9,
-          "position_y": 3.9,
+          "position_x": 0.1,
+          "position_y": 4.2,
           "width": 0.8,
           "height": 0.8,
           "shape": "rectangle",
@@ -85,7 +85,7 @@
       "spatial_relation": null
     },
     {
-      "name": "baño",
+      "name": "bano",
       "position_x": 11.0,
       "position_y": 1.0,
       "width": 3.0,
@@ -94,9 +94,9 @@
       "objects": [
         {
           "object_id": "lavabo",
-          "object_class": "sink",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 11.3,
+          "position_x": 0.3,
           "position_y": 2.5,
           "width": 0.6,
           "height": 0.5,
@@ -105,9 +105,9 @@
         },
         {
           "object_id": "inodoro",
-          "object_class": "toilet",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 13.0,
+          "position_x": 2.0,
           "position_y": 0.4,
           "width": 0.7,
           "height": 0.7,
@@ -128,10 +128,10 @@
       "objects": [
         {
           "object_id": "lavadora",
-          "object_class": "washer",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 14.4,
-          "position_y": 1.4,
+          "position_x": 0.4,
+          "position_y": 0.4,
           "width": 0.7,
           "height": 0.7,
           "shape": "rectangle",
@@ -139,9 +139,9 @@
         },
         {
           "object_id": "armario_lavadero",
-          "object_class": "cabinet",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 14.6,
+          "position_x": 1.4,
           "position_y": 2.5,
           "width": 1.2,
           "height": 0.5,
@@ -173,10 +173,10 @@
       "objects": [
         {
           "object_id": "cama",
-          "object_class": "bed",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 2.8,
-          "position_y": 7.4,
+          "position_x": 2.0,
+          "position_y": 1.8,
           "width": 2.0,
           "height": 1.6,
           "shape": "rectangle",
@@ -184,10 +184,10 @@
         },
         {
           "object_id": "armario_dormitorio",
-          "object_class": "cabinet",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 3.8,
-          "position_y": 7.4,
+          "position_x": 0.4,
+          "position_y": 4.4,
           "width": 2.0,
           "height": 0.6,
           "shape": "rectangle",
@@ -207,10 +207,10 @@
       "objects": [
         {
           "object_id": "escritorio",
-          "object_class": "desk",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 8.6,
-          "position_y": 7.5,
+          "position_x": 1.2,
+          "position_y": 2.1,
           "width": 1.6,
           "height": 0.8,
           "shape": "rectangle",
@@ -218,10 +218,10 @@
         },
         {
           "object_id": "estanteria",
-          "object_class": "bookshelf",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 9.2,
-          "position_y": 7.5,
+          "position_x": 3.4,
+          "position_y": 1.5,
           "width": 0.6,
           "height": 2.0,
           "shape": "rectangle",
@@ -241,10 +241,10 @@
       "objects": [
         {
           "object_id": "mesa_comedor",
-          "object_class": "table",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 12.4,
-          "position_y": 7.5,
+          "position_x": 1.8,
+          "position_y": 2.0,
           "width": 2.4,
           "height": 1.0,
           "shape": "rectangle",
@@ -252,10 +252,10 @@
         },
         {
           "object_id": "silla_norte",
-          "object_class": "chair",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 13.75,
-          "position_y": 8.3,
+          "position_x": 2.75,
+          "position_y": 3.3,
           "width": 0.5,
           "height": 0.5,
           "shape": "rectangle",
@@ -263,10 +263,10 @@
         },
         {
           "object_id": "silla_sur",
-          "object_class": "chair",
+          "object_class": "object",
           "navigable": false,
-          "position_x": 13.75,
-          "position_y": 6.5,
+          "position_x": 2.75,
+          "position_y": 1.2,
           "width": 0.5,
           "height": 0.5,
           "shape": "rectangle",
@@ -277,96 +277,7 @@
       "spatial_relation": null
     }
   ],
-  "connections": [
-    {
-      "origin_room": "salon",
-      "destination_room": "cocina",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "east",
-      "wall_offset": 2.5
-    },
-    {
-      "origin_room": "salon",
-      "destination_room": "dormitorio",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "north",
-      "wall_offset": 3.0
-    },
-    {
-      "origin_room": "cocina",
-      "destination_room": "baño",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "east",
-      "wall_offset": 1.5
-    },
-    {
-      "origin_room": "cocina",
-      "destination_room": "pasillo",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "east",
-      "wall_offset": 4.0
-    },
-    {
-      "origin_room": "cocina",
-      "destination_room": "despacho",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "north",
-      "wall_offset": 2.0
-    },
-    {
-      "origin_room": "baño",
-      "destination_room": "lavadero",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "east",
-      "wall_offset": 1.5
-    },
-    {
-      "origin_room": "baño",
-      "destination_room": "pasillo",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "north",
-      "wall_offset": 1.5
-    },
-    {
-      "origin_room": "lavadero",
-      "destination_room": "pasillo",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "north",
-      "wall_offset": 1.5
-    },
-    {
-      "origin_room": "pasillo",
-      "destination_room": "comedor",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "north",
-      "wall_offset": 3.0
-    },
-    {
-      "origin_room": "dormitorio",
-      "destination_room": "despacho",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "east",
-      "wall_offset": 2.5
-    },
-    {
-      "origin_room": "despacho",
-      "destination_room": "comedor",
-      "connection_type": "door",
-      "width": 1.0,
-      "wall_position": "east",
-      "wall_offset": 2.5
-    }
-  ],
+  "connections": [],
   "pending_rooms": [],
   "pending_connections": [],
   "blocked_connections": []
