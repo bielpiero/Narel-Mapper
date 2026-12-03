@@ -1,0 +1,5 @@
+De acuerdo, descarto definitivamente la ampliación de salon. Mantén sus dimensiones originales de 6 por 5 metros y su posición original.
+
+Ahora aplica solamente las otras dos modificaciones que había solicitado: desplaza mesa_salon 0.20 metros al este y silla_sur 0.20 metros al sur, tomando como referencia sus posiciones aceptadas antes de la transacción rechazada.
+
+No repitas los desplazamientos si ya aparecen aplicados por error. No modifiques ninguna otra entidad. Quiero el mapa completo actualizado.

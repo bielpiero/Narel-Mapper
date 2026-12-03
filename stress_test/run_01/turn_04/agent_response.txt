@@ -1,0 +1,11 @@
+He registrado la solicitud para añadir una nueva habitación llamada **archivo**.
+
+Dado que aún no conoces las dimensiones (ancho y alto), he colocado la habitación en el estado `pending_rooms` con coordenadas de posición placeholder (0, 0) y sin relación espacial explícita en este momento, aunque se ha capturado la intención relativa para cuando tengas los datos:
+
+- **Nombre**: archivo
+- **Estado**: Pendiente (`pending_rooms`)
+- **Intención futura**: Al norte del comedor, pegada a su pared norte y alineada con su borde occidental.
+
+Una vez que me proporciones las dimensiones exactas (ancho x alto), la convertiré en una habitación completa en `rooms[]` calculando automáticamente su posición global basada en la ubicación actual del comedor y la relación solicitada.
+
+¿Te gustaría añadir o modificar algo más?

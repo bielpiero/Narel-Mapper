@@ -1,0 +1,101 @@
+{
+  "global_space": {
+    "name": "ViviendaStress01",
+    "width": 18.0,
+    "height": 13.0
+  },
+  "rooms": [
+    {
+      "name": "salon",
+      "position_x": 1.0,
+      "position_y": 1.0,
+      "width": 6.0,
+      "height": 5.0,
+      "orientation": 0.0,
+      "objects": [],
+      "nested_rooms": [],
+      "spatial_relation": null
+    },
+    {
+      "name": "cocina",
+      "position_x": 7.0,
+      "position_y": 1.0,
+      "width": 4.0,
+      "height": 5.0,
+      "orientation": 0.0,
+      "objects": [],
+      "nested_rooms": [],
+      "spatial_relation": null
+    },
+    {
+      "name": "baño",
+      "position_x": 11.0,
+      "position_y": 1.0,
+      "width": 3.0,
+      "height": 3.0,
+      "orientation": 0.0,
+      "objects": [],
+      "nested_rooms": [],
+      "spatial_relation": null
+    },
+    {
+      "name": "lavadero",
+      "position_x": 14.0,
+      "position_y": 1.0,
+      "width": 3.0,
+      "height": 3.0,
+      "orientation": 0.0,
+      "objects": [],
+      "nested_rooms": [],
+      "spatial_relation": null
+    },
+    {
+      "name": "pasillo",
+      "position_x": 11.0,
+      "position_y": 4.0,
+      "width": 6.0,
+      "height": 2.0,
+      "orientation": 0.0,
+      "objects": [],
+      "nested_rooms": [],
+      "spatial_relation": null
+    },
+    {
+      "name": "dormitorio",
+      "position_x": 1.0,
+      "position_y": 6.0,
+      "width": 6.0,
+      "height": 5.0,
+      "orientation": 0.0,
+      "objects": [],
+      "nested_rooms": [],
+      "spatial_relation": null
+    },
+    {
+      "name": "despacho",
+      "position_x": 7.0,
+      "position_y": 6.0,
+      "width": 4.0,
+      "height": 5.0,
+      "orientation": 0.0,
+      "objects": [],
+      "nested_rooms": [],
+      "spatial_relation": null
+    },
+    {
+      "name": "comedor",
+      "position_x": 11.0,
+      "position_y": 6.0,
+      "width": 6.0,
+      "height": 5.0,
+      "orientation": 0.0,
+      "objects": [],
+      "nested_rooms": [],
+      "spatial_relation": null
+    }
+  ],
+  "connections": [],
+  "pending_rooms": [],
+  "pending_connections": [],
+  "blocked_connections": []
+}

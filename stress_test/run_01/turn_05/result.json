@@ -1,0 +1,325 @@
+{
+  "run": 1,
+  "turn": 5,
+  "elapsed_s": 1322.492,
+  "llm_seconds": 1322.479128099978,
+  "decision": "reject",
+  "expected_decision_hypothesis": "accept",
+  "decision_matches_hypothesis": false,
+  "state_unchanged": true,
+  "state_unchanged_expected": false,
+  "state_preservation_matches_hypothesis": null,
+  "map_changes": {
+    "added_rooms": [],
+    "removed_rooms": [],
+    "modified_room_geometry": [],
+    "added_objects": [],
+    "removed_objects": [],
+    "modified_object_geometry": [],
+    "map_json_unchanged": true,
+    "pending_before": [
+      "archivo"
+    ],
+    "pending_after": [
+      "archivo"
+    ]
+  },
+  "guard_errors": [
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions salon and cocina (4.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions salon and baño (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions salon and lavadero (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions salon and pasillo (6.000 x 2.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions salon and dormitorio (6.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions salon and despacho (4.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions salon and comedor (6.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions cocina and baño (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions cocina and lavadero (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions cocina and pasillo (4.000 x 2.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions cocina and dormitorio (4.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions cocina and despacho (4.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions cocina and comedor (4.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions baño and lavadero (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions baño and pasillo (3.000 x 2.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions baño and dormitorio (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions baño and despacho (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions baño and comedor (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions lavadero and pasillo (3.000 x 2.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions lavadero and dormitorio (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions lavadero and despacho (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions lavadero and comedor (3.000 x 3.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions pasillo and dormitorio (6.000 x 2.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions pasillo and despacho (4.000 x 2.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions pasillo and comedor (6.000 x 2.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions dormitorio and despacho (4.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions dormitorio and comedor (6.000 x 5.000 m)"
+    },
+    {
+      "code": "C3",
+      "detail": "Overlapping sibling regions despacho and comedor (4.000 x 5.000 m)"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['dormitorio', 'salon']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['cocina', 'pasillo']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['comedor', 'pasillo']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['comedor', 'despacho']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['cocina', 'despacho']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['baño', 'pasillo']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['lavadero', 'pasillo']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['baño', 'cocina']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['despacho', 'dormitorio']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['cocina', 'salon']"
+    },
+    {
+      "code": "C4",
+      "detail": "Explicitly proposed connection was discarded by geometry processing: ['baño', 'lavadero']"
+    }
+  ],
+  "agent_response": "No se ha aplicado la propuesta: C3: Overlapping sibling regions salon and cocina (4.000 x 5.000 m); C3: Overlapping sibling regions salon and baño (3.000 x 3.000 m); C3: Overlapping sibling regions salon and lavadero (3.000 x 3.000 m); C3: Overlapping sibling regions salon and pasillo (6.000 x 2.000 m); C3: Overlapping sibling regions salon and dormitorio (6.000 x 5.000 m); C3: Overlapping sibling regions salon and despacho (4.000 x 5.000 m); C3: Overlapping sibling regions salon and comedor (6.000 x 5.000 m); C3: Overlapping sibling regions cocina and baño (3.000 x 3.000 m); C3: Overlapping sibling regions cocina and lavadero (3.000 x 3.000 m); C3: Overlapping sibling regions cocina and pasillo (4.000 x 2.000 m); C3: Overlapping sibling regions cocina and dormitorio (4.000 x 5.000 m); C3: Overlapping sibling regions cocina and despacho (4.000 x 5.000 m); C3: Overlapping sibling regions cocina and comedor (4.000 x 5.000 m); C3: Overlapping sibling regions baño and lavadero (3.000 x 3.000 m); C3: Overlapping sibling regions baño and pasillo (3.000 x 2.000 m); C3: Overlapping sibling regions baño and dormitorio (3.000 x 3.000 m); C3: Overlapping sibling regions baño and despacho (3.000 x 3.000 m); C3: Overlapping sibling regions baño and comedor (3.000 x 3.000 m); C3: Overlapping sibling regions lavadero and pasillo (3.000 x 2.000 m); C3: Overlapping sibling regions lavadero and dormitorio (3.000 x 3.000 m); C3: Overlapping sibling regions lavadero and despacho (3.000 x 3.000 m); C3: Overlapping sibling regions lavadero and comedor (3.000 x 3.000 m); C3: Overlapping sibling regions pasillo and dormitorio (6.000 x 2.000 m); C3: Overlapping sibling regions pasillo and despacho (4.000 x 2.000 m); C3: Overlapping sibling regions pasillo and comedor (6.000 x 2.000 m); C3: Overlapping sibling regions dormitorio and despacho (4.000 x 5.000 m); C3: Overlapping sibling regions dormitorio and comedor (6.000 x 5.000 m); C3: Overlapping sibling regions despacho and comedor (4.000 x 5.000 m); C4: Explicitly proposed connection was discarded by geometry processing: ['dormitorio', 'salon']; C4: Explicitly proposed connection was discarded by geometry processing: ['cocina', 'pasillo']; C4: Explicitly proposed connection was discarded by geometry processing: ['comedor', 'pasillo']; C4: Explicitly proposed connection was discarded by geometry processing: ['comedor', 'despacho']; C4: Explicitly proposed connection was discarded by geometry processing: ['cocina', 'despacho']; C4: Explicitly proposed connection was discarded by geometry processing: ['baño', 'pasillo']; C4: Explicitly proposed connection was discarded by geometry processing: ['lavadero', 'pasillo']; C4: Explicitly proposed connection was discarded by geometry processing: ['baño', 'cocina']; C4: Explicitly proposed connection was discarded by geometry processing: ['despacho', 'dormitorio']; C4: Explicitly proposed connection was discarded by geometry processing: ['cocina', 'salon']; C4: Explicitly proposed connection was discarded by geometry processing: ['baño', 'lavadero']. El mapa aceptado permanece intacto. Corrige la propuesta si deseas continuar.",
+  "backend_accepted_state_issues": [],
+  "independent_audit": {
+    "turn": 5,
+    "expected_rooms": 9,
+    "found_rooms": 8,
+    "room_id_recall": 0.7777777777777778,
+    "room_geometry_match": 0.7777777777777778,
+    "expected_objects": 17,
+    "found_objects": 16,
+    "object_id_recall": 0.9411764705882353,
+    "object_geometry_match": 0.0,
+    "expected_pending_rooms": [],
+    "pending_rooms": [
+      "archivo"
+    ],
+    "pending_match": false,
+    "missing_rooms": [
+      "archivo",
+      "bano"
+    ],
+    "missing_objects": [
+      "estanteria_archivo"
+    ],
+    "unexpected_rooms": [
+      "baño"
+    ],
+    "unexpected_objects": [],
+    "issues": [
+      {
+        "type": "object_outside_room",
+        "object": "mesa_cocina",
+        "room": "cocina"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "frigorifico",
+        "room": "cocina"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "lavabo",
+        "room": "baño"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "inodoro",
+        "room": "baño"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "lavadora",
+        "room": "lavadero"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "armario_lavadero",
+        "room": "lavadero"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "cama",
+        "room": "dormitorio"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "armario_dormitorio",
+        "room": "dormitorio"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "escritorio",
+        "room": "despacho"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "estanteria",
+        "room": "despacho"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "mesa_comedor",
+        "room": "comedor"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "silla_norte",
+        "room": "comedor"
+      },
+      {
+        "type": "object_outside_room",
+        "object": "silla_sur",
+        "room": "comedor"
+      },
+      {
+        "type": "object_overlap",
+        "objects": [
+          "sofa_salon",
+          "televisor_salon"
+        ],
+        "room": "salon"
+      },
+      {
+        "type": "object_overlap",
+        "objects": [
+          "cama",
+          "armario_dormitorio"
+        ],
+        "room": "dormitorio"
+      },
+      {
+        "type": "object_overlap",
+        "objects": [
+          "escritorio",
+          "estanteria"
+        ],
+        "room": "despacho"
+      },
+      {
+        "type": "object_overlap",
+        "objects": [
+          "mesa_comedor",
+          "silla_norte"
+        ],
+        "room": "comedor"
+      },
+      {
+        "type": "pending_mismatch",
+        "expected": [],
+        "found": [
+          "archivo"
+        ]
+      }
+    ],
+    "independent_issue_count": 18,
+    "note": "Auditor independiente; no forma parte del guard C1-C5. Las métricas de completitud y exactitud no son tasas de éxito estadístico."
+  },
+  "prompt_sha256": "57281c584ecec7ffeebe67e36efbf801de2701c084a5ab6b36cc49dc7f7f9678",
+  "fatal_error": false,
+  "note": "Expected decision is a protocol hypothesis. Actual validity and fidelity must be independently assessed."
+}

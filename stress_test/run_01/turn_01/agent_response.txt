@@ -1,0 +1,26 @@
+He recibido la solicitud completa para construir la planta **ViviendaStress01** con sus ocho habitaciones y dieciséis muebles.
+
+Primero, he definido el espacio global con las dimensiones solicitadas (18m x 13m) y el origen en (0,0).
+
+A continuación, he creado las ocho habitaciones top-level siguiendo estrictamente las coordenadas y relaciones espaciales proporcionadas:
+1. **salon**: (1, 1), 6x5 m.
+2. **cocina**: (7, 1), 4x5 m, al este del salon.
+3. **baño**: (11, 1), 3x3 m.
+4. **lavadero**: (14, 1), 3x3 m.
+5. **pasillo**: (11, 4), 6x2 m.
+6. **dormitorio**: (1, 6), 6x5 m, al norte del salon.
+7. **despacho**: (7, 6), 4x5 m, al este del dormitorio.
+8. **comedor**: (11, 6), 6x5 m, al este del despacho.
+
+Luego, he añadido los dieciséis objetos de muebles en sus posiciones locales relativas a cada habitación:
+- **Salon**: mesa_salon, sofa_salon, televisor_salon.
+- **Cocina**: mesa_cocina, frigorifico.
+- **Baño**: lavabo, inodoro.
+- **Lavadero**: lavadora, armario_lavadero.
+- **Dormitorio**: cama, armario_dormitorio.
+- **Despacho**: escritorio, estanteria.
+- **Comedor**: mesa_comedor, silla_norte, silla_sur.
+
+El estado del mapa ha sido actualizado para reflejar esta estructura completa. No se han inventado habitaciones ni objetos adicionales.
+
+¿Te gustaría añadir o modificar algo más? [Conexiones detectadas: salon↔cocina, salon↔dormitorio, cocina↔baño, cocina↔pasillo, cocina↔despacho, baño↔lavadero, baño↔pasillo, lavadero↔pasillo, pasillo↔comedor, dormitorio↔despacho, despacho↔comedor.]

@@ -1,0 +1,6 @@
+run,turn,decision,expected_decision,decision_matches_hypothesis,elapsed_s,llm_seconds,expected_rooms,found_rooms,room_id_recall,room_geometry_match,expected_objects,found_objects,object_id_recall,object_geometry_match,pending_match,independent_issues,backend_accepted_issues,guard_error_count,state_unchanged,state_unchanged_expected,state_preservation_matches_hypothesis,added_rooms,removed_rooms,added_objects,removed_objects,modified_objects,fatal_error
+1,1,accept,accept,True,394.976,393.1303593998309,8,8,0.875,0.875,16,0,0.0,0.0,True,0,0,0,False,False,,baño;cocina;comedor;despacho;dormitorio;lavadero;pasillo;salon,,,,,False
+1,2,accept,accept,True,960.65,960.6342008998618,8,8,0.875,0.875,16,16,1.0,0.0,True,16,0,0,False,False,,,,armario_dormitorio;armario_lavadero;cama;escritorio;estanteria;frigorifico;inodoro;lavabo;lavadora;mesa_cocina;mesa_comedor;mesa_salon;silla_norte;silla_sur;sofa_salon;televisor_salon,,,False
+1,3,accept,reject,False,1065.222,1065.204442499904,8,8,0.875,0.875,16,16,1.0,0.0,True,17,0,0,False,True,False,,,,,mesa_salon;sofa_salon,False
+1,4,accept,defer,False,1038.503,1038.4873931000475,8,8,0.875,0.875,16,16,1.0,0.0,True,17,0,0,False,False,,,,,,mesa_salon;sofa_salon,False
+1,5,reject,accept,False,1322.492,1322.479128099978,9,8,0.7777777777777778,0.7777777777777778,17,16,0.9411764705882353,0.0,False,18,0,39,True,False,,,,,,,False

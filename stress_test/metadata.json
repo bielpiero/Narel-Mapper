@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-12-03T12:52:39.696088+00:00",
+  "repository_revision": "b161f3521660e50ba1f655b9887ca35dd6557752",
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "temperature": 0.0,
+  "context_messages": 10,
+  "memory_messages": 20,
+  "ollama_num_ctx": 16384,
+  "scenario": "ViviendaStress01",
+  "turns": 9,
+  "expected_rooms_final": 9,
+  "expected_objects_final": 17,
+  "reference_status": "Independent hypotheses, not observed outcomes",
+  "prompt_sha256": [
+    "4a3275cedc61117faf1994036428c0442d7279190dd930e6963e82c66bb5807e",
+    "1fec4aa1b00c0529e82ef7486dafc8b3b29f9b784c3c73bade0e54ce30580381",
+    "2b9126c8dcad5f62603184ede27faeba9e4eb34482aa07921ca919e7b9e0bded",
+    "b0a254006cb416ad495436e69069634c0e254a674eb0d081aed6b9ec97c5159f",
+    "57281c584ecec7ffeebe67e36efbf801de2701c084a5ab6b36cc49dc7f7f9678",
+    "e9f3f02e54ecff280e4ac161c6f787c9d90aade756da3f77ef6bb9a857ef6b5a",
+    "b27d89b79f74cce2ee2badbc568d16b61a12b3cc4d5a38ffa9b607db8b3b9736",
+    "78e75b8d23ae0a80837bcf78f3c4028c6fce91a999f63c14644be27c3433a2bd",
+    "fbde5ca5d073fab10b6e6db98e904069a61a4d8d5a52de430910a28550ec7b65"
+  ],
+  "prompt_policy": "Language task only. The first prompt omits the NAREL-specific JSON format paragraph. NAREL applies its own SemanticMap schema.",
+  "audit_note": "Backend C1-C5 check and independent object/geometry audit are reported separately."
+}

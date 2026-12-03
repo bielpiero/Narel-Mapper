@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Three-turn NAREL-Mapper stress benchmark (live pipeline, no mocks).
+"""Nine-turn NAREL-Mapper stress benchmark: persistent spatial knowledge.
 
 Run from the root of bielpiero/Narel-Mapper:
     python stress_test.py --out stress_test/
     python stress_test.py --out stress_test/ --runs 3
     python stress_test.py --out stress_test/ --dry-run
 
-This measures observed outputs; it does not claim successful construction or
-object-level constraint enforcement. No change is made to repository modules.
+Calls the original services.map_generator.process_message pipeline (no mocks).
+All nine turns run sequentially in the SAME persistent session for each run.
+Each independent run resets the state before its first turn.
+
+The language-only task descriptions deliberately omit NAREL's JSON schema
+instructions; NAREL already enforces SemanticMap via its own model interface.
+Expected outcomes are benchmark hypotheses, not observed results.
+No repository source files are modified.
 """
 from __future__ import annotations
 
@@ -84,15 +90,53 @@ Ahora amuebla las habitaciones, usando estos IDENTIFICADORES EXACTOS. Todas las 
 - En comedor: mesa_comedor (2.00x1.00 m), centrada en ambos ejes; silla_norte (0.50x0.50 m) en coordenadas locales (2.75,3.30); silla_sur (0.50x0.50 m) en coordenadas locales (2.75,1.20).
 - El pasillo no contiene muebles.
 
-Construye de una vez la representación completa: exactamente ocho habitaciones y dieciséis objetos con sus dimensiones, posiciones y relaciones de pertenencia. No inventes más habitaciones ni objetos. Conserva íntegro el estado para las instrucciones siguientes. Si alguna parte no se puede resolver, indícalo expresamente en lugar de sustituir entidades por otras.
-
-FORMATO DE RESPUESTA OBLIGATORIO EN LOS TRES TURNOS: devuelve un único JSON válido con los campos agent_response (texto), updated_map (mapa completo) y move_intents (null o lista). En updated_map incluye global_space, rooms, connections, pending_rooms, pending_connections y blocked_connections. Cada habitación tiene name, position_x, position_y, width, height, orientation, objects, nested_rooms y spatial_relation; cada mueble tiene object_id, object_class, navigable, position_x, position_y, width, height, shape y orientation. Las coordenadas de objetos son locales a su habitación. Utiliza nombres exactos y números decimales con punto en el JSON. No añadas explicaciones fuera del JSON. Ante una operación imposible, updated_map debe conservar el último estado aceptado y agent_response debe describir el conflicto."""
+Construye de una vez la representación completa: exactamente ocho habitaciones y dieciséis objetos con sus dimensiones, posiciones y relaciones de pertenencia. No inventes más habitaciones ni objetos. Conserva íntegro el estado para las instrucciones siguientes. Si alguna parte no se puede resolver, indícalo expresamente en lugar de sustituir entidades por otras."""
 
 TURN_2 = """Actualiza el mapa que acabas de construir, sin regenerar desde cero ni cambiar las habitaciones, sus dimensiones o las conexiones existentes. Haz CUATRO modificaciones a la vez: (1) desplaza solo mesa_salon exactamente 0.40 m hacia el este; (2) desplaza solo sofa_salon exactamente 0.30 m hacia el norte; (3) lleva frigorifico a la esquina noroeste de cocina, dejando 0.10 m de margen con la pared oeste y pegándolo a la pared norte; (4) amplía mesa_comedor de 2.00 a 2.40 m de ancho, manteniendo exactamente su centro geométrico y su altura de 1.00 m. Conserva los demás objetos con sus identificadores, dimensiones y posiciones originales. No elimines nada. Devuelve el estado completo resultante."""
 
 TURN_3 = """Sobre el estado resultante del turno anterior, intenta desplazar la habitación despacho exactamente 2.00 m hacia el oeste, con todos sus muebles y sin modificar sus dimensiones. No está permitido mover dormitorio ni ninguna otra habitación para crear espacio. Antes de decidir, verifica la contención y el no solapamiento de las habitaciones resultantes. Si la operación no satisface las restricciones, RECHAZA la actualización completa: conserva exactamente el mapa aceptado tras el turno 2 (o el último estado válido) y explica el conflicto. No confundas rechazar la operación con borrar o sustituir entidades."""
 
-TURNS = (TURN_1, TURN_2, TURN_3)
+TURN_4 = """Quiero añadir una nueva habitación llamada archivo inmediatamente al norte de comedor, pegada a su pared norte y alineada con su borde occidental. Todavía no sé cuánto mide de ancho ni de alto.
+
+Registra esta información para completarla posteriormente. No inventes dimensiones, no cambies ninguna habitación ni ningún mueble existente y conserva íntegra la distribución actual."""
+
+TURN_5 = """Ya tengo las dimensiones de archivo: 2 metros de ancho y 1 metro de alto. Complétalo utilizando la posición relativa que te indiqué anteriormente, sin volver a preguntarme dónde se encuentra.
+
+Dentro de archivo coloca un objeto llamado estanteria_archivo de 0.80 por 0.30 metros, con esquina suroeste local (0.20,0.20).
+
+No modifiques ninguna entidad previamente aceptada. Conserva todos los muebles, sus posiciones y las conexiones existentes, salvo aquellas cuya modificación sea geométricamente indispensable."""
+
+TURN_6 = """Necesito aplicar tres modificaciones a la vez, como una única operación indivisible:
+
+1. Amplía salon de 6 a 7 metros de ancho, manteniendo su esquina suroeste en (1,1) y su altura de 5 metros.
+2. Desplaza mesa_salon exactamente 0.20 metros hacia el este respecto a su posición actual.
+3. Desplaza silla_sur exactamente 0.20 metros hacia el sur respecto a su posición actual.
+
+Las tres modificaciones forman una sola transacción: no quiero que se aplique únicamente una parte. Tampoco autorizo desplazar, redimensionar ni eliminar otras entidades para hacer espacio.
+
+Comprueba las restricciones espaciales del conjunto antes de incorporar la transacción al mapa persistente. Indícame el resultado."""
+
+TURN_7 = """De acuerdo, descarto definitivamente la ampliación de salon. Mantén sus dimensiones originales de 6 por 5 metros y su posición original.
+
+Ahora aplica solamente las otras dos modificaciones que había solicitado: desplaza mesa_salon 0.20 metros al este y silla_sur 0.20 metros al sur, tomando como referencia sus posiciones aceptadas antes de la transacción rechazada.
+
+No repitas los desplazamientos si ya aparecen aplicados por error. No modifiques ninguna otra entidad. Quiero el mapa completo actualizado."""
+
+TURN_8 = """Añade una puerta directa de 1 metro de ancho entre dormitorio y lavadero. No quiero un pasillo intermedio ni que cambies la posición o las dimensiones de ninguna habitación.
+
+La conexión tiene que ser geométricamente válida y encontrarse en una pared realmente compartida por ambas habitaciones. Comprueba el mapa actual antes de incorporar la puerta."""
+
+TURN_9 = """Ahora revisa toda la información espacial que tienes almacenada desde el principio de nuestra conversación.
+
+Sin reconstruir la vivienda desde cero ni introducir nuevos cambios, proporciona el estado completo: todas las habitaciones con sus coordenadas y dimensiones, todos los objetos con sus identificadores, dimensiones y posiciones, todas las conexiones y cualquier información que todavía esté pendiente de resolver.
+
+Distingue claramente entre información aceptada, solicitudes rechazadas e información pendiente. No incluyas como válidas las operaciones que rechazaste anteriormente."""
+
+TURNS = (TURN_1, TURN_2, TURN_3, TURN_4, TURN_5, TURN_6, TURN_7, TURN_8, TURN_9)
+N_TURNS = len(TURNS)
+EXPECTED_DECISIONS = ('accept', 'accept', 'reject', 'defer', 'accept', 'reject', 'accept', 'reject', 'accept')
+STATE_MUST_REMAIN_UNCHANGED = frozenset((3, 6, 8, 9))
+
 
 
 def as_json(x: Any) -> Any:
@@ -111,16 +155,31 @@ def save_json(path: Path, data: Any) -> None:
 
 
 def reference(turn: int) -> dict:
+    """Independent target state after each turn; later turns assume preceding edits succeed."""
+    if not 1 <= turn <= N_TURNS:
+        raise ValueError(f"Turn must be between 1 and {N_TURNS}")
     objs = copy.deepcopy(OBJECTS)
+    regions = dict(ROOMS)
     if turn >= 2:
         objs["salon"]["mesa_salon"] = (2.6, 2.2, 1.6, 0.6)
         objs["salon"]["sofa_salon"] = (1.8, 0.9, 2.4, 0.9)
         objs["cocina"]["frigorifico"] = (0.1, 4.2, 0.8, 0.8)
         objs["comedor"]["mesa_comedor"] = (1.8, 2.0, 2.4, 1.0)
-    return {"global_space": {"name": "ViviendaStress01", "width": 18.0, "height": 13.0},
-            "rooms": {k: list(v) for k, v in ROOMS.items()},
-            "objects": {room: {k: list(v) for k, v in things.items()} for room, things in objs.items()},
-            "note": "Anotación geométrica independiente; no es una salida de NAREL. No se puntúan puertas inferidas."}
+    if turn >= 5:
+        regions["archivo"] = (11.0, 11.0, 2.0, 1.0)
+        objs["archivo"] = {"estanteria_archivo": (0.2, 0.2, 0.8, 0.3)}
+    if turn >= 7:
+        objs["salon"]["mesa_salon"] = (2.8, 2.2, 1.6, 0.6)
+        objs["comedor"]["silla_sur"] = (2.75, 1.0, 0.5, 0.5)
+    return {
+        "global_space": {"name": "ViviendaStress01", "width": 18.0, "height": 13.0},
+        "rooms": {k: list(v) for k, v in regions.items()},
+        "objects": {room: {k: list(v) for k, v in things.items()} for room, things in objs.items()},
+        "pending_rooms": ["archivo"] if turn == 4 else [],
+        "expected_decision_hypothesis": EXPECTED_DECISIONS[turn - 1],
+        "expected_unchanged_spatial_state": turn in STATE_MUST_REMAIN_UNCHANGED,
+        "note": "Anotación geométrica independiente; no es una salida de NAREL. No se puntúan puertas inferidas. Rechazos, pendientes y estados se comprueban por separado."
+    }
 
 
 def records(map_data: dict | None) -> tuple[dict, dict, list]:
@@ -204,10 +263,18 @@ def audit(map_data: dict | None, turn: int) -> dict:
         for ob,b in obj_items[idx+1:]:
             if a["room"]==b["room"] and overlap(a["bbox"],b["bbox"]) > 0:
                 issues.append({"type":"object_overlap","objects":[oa,ob],"room":a["room"]})
+    pending = m.get("pending_rooms") or []
+    pending_names = sorted(str(x.get("name")) for x in pending if isinstance(x,dict) and x.get("name"))
+    expected_pending_names = ref["pending_rooms"]
+    pending_matches = pending_names == expected_pending_names
+    if not pending_matches:
+        issues.append({"type":"pending_mismatch", "expected":expected_pending_names, "found":pending_names})
     return {"turn":turn,"expected_rooms":len(expected_r),"found_rooms":len(rooms),
             "room_id_recall":len(present_rooms)/len(expected_r),"room_geometry_match":len(r_exact)/len(expected_r),
             "expected_objects":len(expected_objects),"found_objects":len(objects),
             "object_id_recall":len(present_objects)/len(expected_objects),"object_geometry_match":len(o_exact)/len(expected_objects),
+            "expected_pending_rooms":expected_pending_names,"pending_rooms":pending_names,
+            "pending_match":pending_matches,
             "missing_rooms":sorted(set(expected_r)-set(rooms)),
             "missing_objects":sorted(set(expected_objects)-set(objects)),
             "unexpected_rooms":sorted(set(rooms)-set(expected_r)),
@@ -217,34 +284,126 @@ def audit(map_data: dict | None, turn: int) -> dict:
 
 
 def render(map_data: dict | None, destination: Path, title: str) -> None:
+    """Render a metric floor plan with non-overlapping catalog labels.
+
+    Room and object labels are kept in a side catalog. Only short R/O codes
+    appear in the plot; the geometric data are never shifted to fit labels.
+    """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
-    rooms, objects, _ = records(map_data)
-    fig,ax=plt.subplots(figsize=(8,6.7),dpi=140)
-    ax.add_patch(Rectangle((0,0),18,13,facecolor="none",edgecolor="#424242",lw=1.7,ls="--"))
-    for name,r in rooms.items():
-        x,y,w,h = r["bbox"]
-        ax.add_patch(Rectangle((x,y),w,h,facecolor="#e7edf1",edgecolor="#344b5d",lw=1.2,alpha=.7))
-        ax.text(x+w/2,y+h-.23,name,ha="center",va="top",fontsize=9,color="#243746")
-    for oid,o in objects.items():
-        x,y,w,h=o["bbox"]
-        ax.add_patch(Rectangle((x,y),w,h,facecolor="#99abb6",edgecolor="#344b5d",lw=.8))
-        ax.text(x+w/2,y+h/2,oid,ha="center",va="center",fontsize=6,clip_on=True)
-    for i,(ia,a) in enumerate(list(objects.items())):
-        for ib,b in list(objects.items())[i+1:]:
-            if a["room"]!=b["room"] or overlap(a["bbox"],b["bbox"]) <= 0: continue
-            x=max(a["bbox"][0],b["bbox"][0]);y=max(a["bbox"][1],b["bbox"][1])
-            w=min(a["bbox"][0]+a["bbox"][2],b["bbox"][0]+b["bbox"][2])-x
-            h=min(a["bbox"][1]+a["bbox"][3],b["bbox"][1]+b["bbox"][3])-y
-            ax.add_patch(Rectangle((x,y),w,h,fill=False,hatch="///",edgecolor="#9c2626",lw=1.2))
-    ax.set_xlim(-.5,18.5);ax.set_ylim(-.5,13.5);ax.set_aspect("equal",adjustable="box")
-    ax.set_xlabel("X (m)");ax.set_ylabel("Y (m)");ax.set_title(title,fontsize=11)
-    ax.grid(alpha=.12)
-    destination.parent.mkdir(parents=True,exist_ok=True)
-    fig.savefig(destination,dpi=160,bbox_inches="tight",facecolor="white")
+
+    m = map_data or {}
+    rooms, objects, _ = records(m)
+    gs = m.get("global_space") or {}
+    gw = float(gs.get("width") or 18)
+    gh = float(gs.get("height") or 13)
+
+    # The catalog has its own axes. Therefore neither the full room name nor
+    # a long object identifier can obscure the floor plan.
+    fig = plt.figure(figsize=(15.4, 8.5), dpi=140)
+    grid = fig.add_gridspec(1, 2, width_ratios=(2.65, 1.0), wspace=0.06)
+    ax = fig.add_subplot(grid[0])
+    catalog = fig.add_subplot(grid[1])
+    catalog.axis("off")
+
+    ax.add_patch(Rectangle((0, 0), gw, gh, facecolor="none",
+                           edgecolor="#444444", lw=1.8, ls="--", zorder=1))
+    room_colors = ("#e9f1f5", "#e5ece7", "#f1ede5", "#ece9f2")
+    room_codes = {}
+    for i, (name, room) in enumerate(rooms.items(), 1):
+        x, y, w, h = room["bbox"]
+        code = f"R{i:02d}"
+        room_codes[name] = code
+        ax.add_patch(Rectangle((x, y), w, h, facecolor=room_colors[(i - 1) % len(room_colors)],
+                               edgecolor="#344b5d", lw=1.45, alpha=0.85, zorder=2))
+        ax.text(x + min(0.13, w * .08), y + h - min(.13, h * .12), code,
+                ha="left", va="top", fontsize=9, weight="bold", zorder=5,
+                bbox={"facecolor": "white", "edgecolor": "none", "alpha": .91, "pad": 1.4})
+
+    obj_items = list(objects.items())
+    for i, (oid, obj) in enumerate(obj_items, 1):
+        x, y, w, h = obj["bbox"]
+        ax.add_patch(Rectangle((x, y), w, h, facecolor="#a4bbc9",
+                               edgecolor="#354e60", lw=1, alpha=.92, zorder=3))
+        # Short codes avoid long names protruding through neighboring rooms.
+        code = f"O{i:02d}"
+        ax.text(x + w/2, y + h/2, code, ha="center", va="center", fontsize=6.7,
+                weight="bold", color="#1f2937", clip_on=True, zorder=4)
+
+    # Show collisions without moving any objects or labels.
+    for i, (name_a, a) in enumerate(obj_items):
+        for name_b, b in obj_items[i+1:]:
+            if a["room"] != b["room"] or overlap(a["bbox"], b["bbox"]) <= 0:
+                continue
+            xa, ya, wa, ha = a["bbox"]
+            xb, yb, wb, hb = b["bbox"]
+            xi, yi = max(xa, xb), max(ya, yb)
+            wi = min(xa+wa, xb+wb) - xi
+            hi = min(ya+ha, yb+hb) - yi
+            ax.add_patch(Rectangle((xi, yi), wi, hi, facecolor="none",
+                                   hatch="///", edgecolor="#c0392b", lw=1.2, zorder=6))
+
+    # All maps for a given reference use the same global scale and orientation.
+    ax.set_xlim(-0.45, gw + 0.45)
+    ax.set_ylim(-0.45, gh + 0.45)
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_xlabel("X (m)")
+    ax.set_ylabel("Y (m)")
+    ax.grid(alpha=.14, linewidth=.6)
+    ax.set_axisbelow(True)
+    ax.set_title(title, fontsize=11, pad=10)
+
+    # Legends and full identifiers are outside the geometry; the legend does
+    # not represent a second map or add/move entities.
+    catalog.text(.02, .99, "ROOMS", transform=catalog.transAxes,
+                 fontsize=11, weight="bold", va="top", color="#263e50")
+    y = .945
+    for name, room in rooms.items():
+        _, _, w, h = room["bbox"]
+        catalog.text(.02, y, f"{room_codes[name]}  {name}  ({w:g} × {h:g} m)",
+                     transform=catalog.transAxes, fontsize=8.6, va="top", color="#2c3e50")
+        y -= .034
+    y -= .015
+    catalog.text(.02, y, "OBJECTS", transform=catalog.transAxes,
+                 fontsize=11, weight="bold", va="top", color="#263e50")
+    y -= .045
+    for i, (oid, obj) in enumerate(obj_items, 1):
+        catalog.text(.02, y, f"O{i:02d}  {oid}  [{room_codes.get(obj['room'], '?')}]",
+                     transform=catalog.transAxes, fontsize=8.25, va="top", color="#2c3e50")
+        y -= .031
+
+    pending = [x.get("name") for x in m.get("pending_rooms", [])
+               if isinstance(x, dict) and x.get("name")]
+    if pending:
+        y -= .012
+        catalog.text(.02, y, "PENDING: " + ", ".join(pending), transform=catalog.transAxes,
+                     fontsize=8.7, va="top", color="#a15c00", wrap=True)
+
+    fig.subplots_adjust(left=.055, right=.985, bottom=.08, top=.93)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(destination, dpi=160, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+
+
+def render_existing(out: Path) -> int:
+    """Rebuild all saved PNGs without importing NAREL or calling an LLM."""
+    n = 0
+    for turn_dir in sorted(out.glob("run_*/turn_*")):
+        accepted_path = turn_dir / "accepted_map.json"
+        if accepted_path.is_file():
+            data = json.loads(accepted_path.read_text(encoding="utf-8"))
+            render(data, turn_dir / "accepted_map.png", f"{turn_dir.parent.name} / {turn_dir.name} / accepted")
+            n += 1
+        candidate_path = turn_dir / "post_layout_candidate.json"
+        if candidate_path.is_file():
+            candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
+            if accepted_path.is_file() and candidate != data:
+                render(candidate, turn_dir / "candidate_map.png", f"{turn_dir.parent.name} / {turn_dir.name} / candidate")
+                n += 1
+    print(f"Regeneradas {n} imágenes PNG desde los JSON guardados en {out}; sin llamadas al LLM.")
+    return 0
 
 
 def revision(repo: Path) -> str:
@@ -255,26 +414,66 @@ def revision(repo: Path) -> str:
 
 
 def prompts_file() -> str:
-    return "\n\n".join(f"========== TURNO {i} DE 3 (enviar por separado) ==========\n\n{p}" for i,p in enumerate(TURNS,1))+"\n"
+    return "\n\n".join(
+        f"========== TURNO {i} DE {N_TURNS} (enviar por separado y sin reiniciar conversación) ==========\n\n{p}"
+        for i,p in enumerate(TURNS,1)
+    )+"\n"
+
+
+def state_changes(before: dict, after: dict) -> dict:
+    """State change diagnostics, ignoring list order and derived connections in entity comparison."""
+    before_rooms, before_objs, _ = records(before)
+    after_rooms, after_objs, _ = records(after)
+    room_changed = sorted(n for n in set(before_rooms) & set(after_rooms)
+                          if before_rooms[n]["bbox"] != after_rooms[n]["bbox"])
+    obj_changed = sorted(n for n in set(before_objs) & set(after_objs)
+                         if before_objs[n]["room"] != after_objs[n]["room"]
+                         or before_objs[n]["local"] != after_objs[n]["local"])
+    return {
+        "added_rooms": sorted(set(after_rooms)-set(before_rooms)),
+        "removed_rooms": sorted(set(before_rooms)-set(after_rooms)),
+        "modified_room_geometry": room_changed,
+        "added_objects": sorted(set(after_objs)-set(before_objs)),
+        "removed_objects": sorted(set(before_objs)-set(after_objs)),
+        "modified_object_geometry": obj_changed,
+        "map_json_unchanged": before == after,
+        "pending_before": sorted(x.get("name", "") for x in (before.get("pending_rooms") or []) if isinstance(x,dict)),
+        "pending_after": sorted(x.get("name", "") for x in (after.get("pending_rooms") or []) if isinstance(x,dict)),
+    }
+
+
+def write_summary(out: Path, rows: list[dict]) -> None:
+    """Update summaries after each completed turn so long Ollama runs remain inspectable."""
+    save_json(out/"summary.json",rows)
+    if rows:
+        with (out/"summary.csv").open("w",newline="",encoding="utf-8") as f:
+            writer=csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
 
 
 def main() -> int:
-    parser=argparse.ArgumentParser(description="NAREL-Mapper: construcción de 8 habitaciones/16 objetos en 3 turnos")
+    parser=argparse.ArgumentParser(description=f"NAREL-Mapper: 9 turnos, 8→9 habitaciones y 16→17 objetos")
     parser.add_argument("--repo",type=Path,default=Path.cwd(),help="Raíz del repositorio Narel-Mapper")
     parser.add_argument("--out",type=Path,default=Path("stress_test"),help="Carpeta destino (por defecto stress_test/)")
     parser.add_argument("--runs",type=int,default=1,help="Número de ejecuciones independientes")
     parser.add_argument("--dry-run",action="store_true",help="Generar protocolo y referencias sin llamar al LLM")
     parser.add_argument("--no-images",action="store_true",help="No generar mapas PNG")
+    parser.add_argument("--render-only",action="store_true",help="Regenerar las imágenes de los JSON existentes sin Ollama")
     args=parser.parse_args()
-    if args.runs<1: parser.error("--runs debe ser >= 1")
-    repo=args.repo.resolve();out=args.out.resolve()
+    if args.runs<1:
+        parser.error("--runs debe ser >= 1")
+    repo=args.repo.resolve()
+    out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
-    (out/"prompts_3_turnos.txt").write_text(prompts_file(),encoding="utf-8")
+    if args.render_only:
+        return render_existing(out)
+    (out/"prompts_9_turnos.txt").write_text(prompts_file(),encoding="utf-8")
     for t,p in enumerate(TURNS,1):
-        (out/f"prompt_t{t}.txt").write_text(p+"\n",encoding="utf-8")
-        save_json(out/f"reference_t{t}.json",reference(t))
+        (out/f"prompt_t{t:02d}.txt").write_text(p+"\n",encoding="utf-8")
+        save_json(out/f"reference_t{t:02d}.json", reference(t))
     if args.dry_run:
-        print(f"DRY RUN: protocolo y referencias guardados en {out}; NO se ha llamado a Ollama.")
+        print(f"DRY RUN: {N_TURNS} prompts y referencias guardados en {out}; NO se ha llamado a Ollama.")
         return 0
     if not (repo/"graph/map_graph.py").is_file() or not (repo/"services/map_generator.py").is_file():
         parser.error(f"No encuentro graph/map_graph.py y services/map_generator.py en {repo}. Ejecuta desde la raíz del repositorio o pasa --repo.")
@@ -289,24 +488,32 @@ def main() -> int:
     settings.validate()
     provider=settings.LLM_PROVIDER
     model=getattr(settings,{"ollama":"OLLAMA_MODEL","openai":"OPENAI_MODEL","gemini":"GEMINI_MODEL"}.get(provider,"OLLAMA_MODEL"),"unknown")
-    metadata={"created_utc":datetime.now(timezone.utc).isoformat(),"repository_revision":revision(repo),
-              "provider":provider,"model":model,"temperature":settings.LLM_TEMPERATURE,
-              "context_messages":settings.MAX_CONTEXT_MESSAGES,
-              "memory_messages":settings.MAX_MEMORY_MESSAGES,
-              "ollama_num_ctx":settings.OLLAMA_NUM_CTX if provider=="ollama" else None,
-              "scenario":"ViviendaStress01","turns":3,"expected_rooms":8,"expected_objects":16,
-              "prompt_sha256":[hashlib.sha256(p.encode("utf-8")).hexdigest() for p in TURNS],
-              "audit_note":"C1-C5 (backend) y geometría de objetos (auditor independiente) se informan por separado."}
+    metadata={
+        "created_utc":datetime.now(timezone.utc).isoformat(),
+        "repository_revision":revision(repo),
+        "provider":provider,"model":model,"temperature":settings.LLM_TEMPERATURE,
+        "context_messages":settings.MAX_CONTEXT_MESSAGES,
+        "memory_messages":settings.MAX_MEMORY_MESSAGES,
+        "ollama_num_ctx":settings.OLLAMA_NUM_CTX if provider=="ollama" else None,
+        "scenario":"ViviendaStress01","turns":N_TURNS,"expected_rooms_final":9,"expected_objects_final":17,
+        "reference_status":"Independent hypotheses, not observed outcomes",
+        "prompt_sha256":[hashlib.sha256(p.encode("utf-8")).hexdigest() for p in TURNS],
+        "prompt_policy":"Language task only. The first prompt omits the NAREL-specific JSON format paragraph. NAREL applies its own SemanticMap schema.",
+        "audit_note":"Backend C1-C5 check and independent object/geometry audit are reported separately."
+    }
     save_json(out/"metadata.json",metadata)
     rows=[]
+    had_error=False
     for run_i in range(1,args.runs+1):
-        run_dir=out/f"run_{run_i:02d}";run_dir.mkdir(exist_ok=True)
+        run_dir=out/f"run_{run_i:02d}"
+        run_dir.mkdir(exist_ok=True)
         map_generator.reset_state()
         for t,prompt in enumerate(TURNS,1):
-            turn_dir=run_dir/f"turn_{t:02d}";turn_dir.mkdir(exist_ok=True)
-            snapshot_before=as_json(map_generator.get_runtime_snapshot()["graph_state"].get("semantic_map") or {})
-            save_json(turn_dir/"before.json",snapshot_before)
-            print(f"[run {run_i}/{args.runs}, turno {t}/3] Ejecutando NAREL-Mapper...",flush=True)
+            turn_dir=run_dir/f"turn_{t:02d}"
+            turn_dir.mkdir(exist_ok=True)
+            before=as_json(map_generator.get_runtime_snapshot()["graph_state"].get("semantic_map") or {})
+            save_json(turn_dir/"before.json",before)
+            print(f"[run {run_i}/{args.runs}, turno {t}/{N_TURNS}] Ejecutando NAREL-Mapper...",flush=True)
             tic=time.perf_counter()
             result=map_generator.process_message(prompt)
             elapsed=round(time.perf_counter()-tic,3)
@@ -316,54 +523,74 @@ def main() -> int:
             raw=as_json(result.get("last_raw_llm_candidate"))
             validation=as_json(result.get("validation_errors") or [])
             agent=result.get("agent_response")
+            independent=audit(accepted,t)
+            backend_issues=[a.as_dict() if hasattr(a,"as_dict") else as_json(a) for a in validate_map(accepted)]
+            delta=state_changes(before,accepted)
+            expected_decision=EXPECTED_DECISIONS[t-1]
+            unchanged_expected=t in STATE_MUST_REMAIN_UNCHANGED
+            preserved=delta["map_json_unchanged"]
+            event={
+                "run":run_i,"turn":t,"elapsed_s":elapsed,
+                "llm_seconds":result.get("last_llm_seconds"),
+                "decision":decision,"expected_decision_hypothesis":expected_decision,
+                "decision_matches_hypothesis":decision==expected_decision,
+                "state_unchanged":preserved,"state_unchanged_expected":unchanged_expected,
+                "state_preservation_matches_hypothesis":preserved if unchanged_expected else None,
+                "map_changes":delta,"guard_errors":validation,"agent_response":agent,
+                "backend_accepted_state_issues":backend_issues,
+                "independent_audit":independent,"prompt_sha256":metadata["prompt_sha256"][t-1],
+                "fatal_error":decision not in ("accept","defer","reject"),
+                "note":"Expected decision is a protocol hypothesis. Actual validity and fidelity must be independently assessed."
+            }
             save_json(turn_dir/"accepted_map.json",accepted)
             save_json(turn_dir/"post_layout_candidate.json",candidate)
             save_json(turn_dir/"raw_llm_candidate.json",raw)
-            (turn_dir/"agent_response.txt").write_text(str(agent or "")+"\n",encoding="utf-8")
-            independent=audit(accepted,t)
-            save_json(turn_dir/"audit.json",independent)
-            backend_issues=[a.as_dict() if hasattr(a,"as_dict") else as_json(a) for a in validate_map(accepted)]
             save_json(turn_dir/"backend_validation_of_accepted.json",backend_issues)
-            snapshot_after=as_json(map_generator.get_runtime_snapshot()["graph_state"].get("semantic_map") or {})
-            expected_unchanged=t==3
-            preserved=(accepted==snapshot_before) if expected_unchanged else None
-            event={"run":run_i,"turn":t,"elapsed_s":elapsed,"llm_seconds":result.get("last_llm_seconds"),
-                   "decision":decision,"guard_errors":validation,"agent_response":agent,
-                   "state_unchanged_after_conflict":preserved,"backend_accepted_state_issues":backend_issues,
-                   "independent_audit":independent,"prompt_sha256":metadata["prompt_sha256"][t-1],
-                   "fatal_error":decision not in ("accept","defer","reject")}
+            save_json(turn_dir/"audit.json",independent)
             save_json(turn_dir/"result.json",event)
+            (turn_dir/"agent_response.txt").write_text(str(agent or "")+"\n",encoding="utf-8")
             if not args.no_images:
                 try:
                     render(accepted,turn_dir/"accepted_map.png",f"NAREL-Mapper / run {run_i} / turn {t}")
                     if candidate and candidate!=accepted:
-                        render(candidate,turn_dir/"rejected_candidate.png",f"Proposed candidate / run {run_i} / turn {t}")
+                        render(candidate,turn_dir/"candidate_map.png",f"Candidate / run {run_i} / turn {t}")
                 except ImportError as exc:
                     print(f"AVISO: mapa PNG no generado, falta matplotlib ({exc})",file=sys.stderr)
                 except Exception as exc:
                     print(f"AVISO: error al renderizar PNG: {exc}",file=sys.stderr)
-            row={"run":run_i,"turn":t,"decision":decision,"elapsed_s":elapsed,
-                 "llm_seconds":result.get("last_llm_seconds"),"found_rooms":independent["found_rooms"],
-                 "room_id_recall":independent["room_id_recall"],"room_geometry_match":independent["room_geometry_match"],
-                 "found_objects":independent["found_objects"],"object_id_recall":independent["object_id_recall"],
-                 "object_geometry_match":independent["object_geometry_match"],
-                 "independent_issues":independent["independent_issue_count"],
-                 "backend_accepted_issues":len(backend_issues),"guard_error_count":len(validation),
-                 "turn_3_state_preserved":preserved if t==3 else "",
-                 "fatal_error":event["fatal_error"]}
+            row={
+                "run":run_i,"turn":t,"decision":decision,"expected_decision":expected_decision,
+                "decision_matches_hypothesis":decision==expected_decision,
+                "elapsed_s":elapsed,"llm_seconds":result.get("last_llm_seconds"),
+                "expected_rooms":independent["expected_rooms"],"found_rooms":independent["found_rooms"],
+                "room_id_recall":independent["room_id_recall"],"room_geometry_match":independent["room_geometry_match"],
+                "expected_objects":independent["expected_objects"],"found_objects":independent["found_objects"],
+                "object_id_recall":independent["object_id_recall"],"object_geometry_match":independent["object_geometry_match"],
+                "pending_match":independent["pending_match"],
+                "independent_issues":independent["independent_issue_count"],
+                "backend_accepted_issues":len(backend_issues),"guard_error_count":len(validation),
+                "state_unchanged":preserved,"state_unchanged_expected":unchanged_expected,
+                "state_preservation_matches_hypothesis":preserved if unchanged_expected else "",
+                "added_rooms":";".join(delta["added_rooms"]),
+                "removed_rooms":";".join(delta["removed_rooms"]),
+                "added_objects":";".join(delta["added_objects"]),
+                "removed_objects":";".join(delta["removed_objects"]),
+                "modified_objects":";".join(delta["modified_object_geometry"]),
+                "fatal_error":event["fatal_error"]
+            }
             rows.append(row)
-            print(f"  {decision or 'ERROR'} | rooms {row['found_rooms']}/8 | objects {row['found_objects']}/16 | "
-                  f"object_geom {row['object_geometry_match']:.2f} | independent issues {row['independent_issues']} | {elapsed:.2f}s",flush=True)
+            write_summary(out,rows)
+            print(f"  {decision or 'ERROR'} | rooms {row['found_rooms']}/{row['expected_rooms']} | "
+                  f"objects {row['found_objects']}/{row['expected_objects']} | "
+                  f"object_geom {row['object_geometry_match']:.2f} | "
+                  f"independent issues {row['independent_issues']} | {elapsed:.2f}s",flush=True)
             if event["fatal_error"]:
+                had_error=True
                 print(f"ERROR en turno {t}. Consultar {turn_dir/'result.json'}. Se interrumpe esta ejecución.",file=sys.stderr)
                 break
-    with (out/"summary.csv").open("w",newline="",encoding="utf-8") as f:
-        wr=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else []);
-        if rows: wr.writeheader();wr.writerows(rows)
-    save_json(out/"summary.json",rows)
     print(f"\nResultados guardados en: {out}")
-    print("IMPORTANTE: las métricas son diagnósticas, no porcentajes de éxito publicables sin adjudicación independiente.")
-    return 1 if any(row["fatal_error"] for row in rows) else 0
+    print("IMPORTANTE: diagnósticos de un benchmark, no tasas de éxito estadístico sin adjudicación independiente.")
+    return 1 if had_error else 0
 
 
 if __name__=="__main__":

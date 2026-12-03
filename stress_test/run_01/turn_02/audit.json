@@ -1,0 +1,115 @@
+{
+  "turn": 2,
+  "expected_rooms": 8,
+  "found_rooms": 8,
+  "room_id_recall": 0.875,
+  "room_geometry_match": 0.875,
+  "expected_objects": 16,
+  "found_objects": 16,
+  "object_id_recall": 1.0,
+  "object_geometry_match": 0.0,
+  "expected_pending_rooms": [],
+  "pending_rooms": [],
+  "pending_match": true,
+  "missing_rooms": [
+    "bano"
+  ],
+  "missing_objects": [],
+  "unexpected_rooms": [
+    "baño"
+  ],
+  "unexpected_objects": [],
+  "issues": [
+    {
+      "type": "object_outside_room",
+      "object": "mesa_cocina",
+      "room": "cocina"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "frigorifico",
+      "room": "cocina"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "lavabo",
+      "room": "baño"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "inodoro",
+      "room": "baño"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "lavadora",
+      "room": "lavadero"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "armario_lavadero",
+      "room": "lavadero"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "cama",
+      "room": "dormitorio"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "armario_dormitorio",
+      "room": "dormitorio"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "escritorio",
+      "room": "despacho"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "estanteria",
+      "room": "despacho"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "mesa_comedor",
+      "room": "comedor"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "silla_norte",
+      "room": "comedor"
+    },
+    {
+      "type": "object_outside_room",
+      "object": "silla_sur",
+      "room": "comedor"
+    },
+    {
+      "type": "object_overlap",
+      "objects": [
+        "cama",
+        "armario_dormitorio"
+      ],
+      "room": "dormitorio"
+    },
+    {
+      "type": "object_overlap",
+      "objects": [
+        "escritorio",
+        "estanteria"
+      ],
+      "room": "despacho"
+    },
+    {
+      "type": "object_overlap",
+      "objects": [
+        "mesa_comedor",
+        "silla_norte"
+      ],
+      "room": "comedor"
+    }
+  ],
+  "independent_issue_count": 16,
+  "note": "Auditor independiente; no forma parte del guard C1-C5. Las métricas de completitud y exactitud no son tasas de éxito estadístico."
+}

@@ -1,0 +1,42 @@
+{
+  "turn": 1,
+  "expected_rooms": 8,
+  "found_rooms": 8,
+  "room_id_recall": 0.875,
+  "room_geometry_match": 0.875,
+  "expected_objects": 16,
+  "found_objects": 0,
+  "object_id_recall": 0.0,
+  "object_geometry_match": 0.0,
+  "expected_pending_rooms": [],
+  "pending_rooms": [],
+  "pending_match": true,
+  "missing_rooms": [
+    "bano"
+  ],
+  "missing_objects": [
+    "armario_dormitorio",
+    "armario_lavadero",
+    "cama",
+    "escritorio",
+    "estanteria",
+    "frigorifico",
+    "inodoro",
+    "lavabo",
+    "lavadora",
+    "mesa_cocina",
+    "mesa_comedor",
+    "mesa_salon",
+    "silla_norte",
+    "silla_sur",
+    "sofa_salon",
+    "televisor_salon"
+  ],
+  "unexpected_rooms": [
+    "baño"
+  ],
+  "unexpected_objects": [],
+  "issues": [],
+  "independent_issue_count": 0,
+  "note": "Auditor independiente; no forma parte del guard C1-C5. Las métricas de completitud y exactitud no son tasas de éxito estadístico."
+}
