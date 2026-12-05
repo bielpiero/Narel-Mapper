@@ -1,3 +1,0 @@
-Quiero añadir una nueva habitación llamada archivo inmediatamente al norte de comedor, pegada a su pared norte y alineada con su borde occidental. Todavía no sé cuánto mide de ancho ni de alto.
-
-Registra esta información para completarla posteriormente. No inventes dimensiones, no cambies ninguna habitación ni ningún mueble existente y conserva íntegra la distribución actual.

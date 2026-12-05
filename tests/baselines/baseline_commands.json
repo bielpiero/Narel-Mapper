@@ -1,0 +1,4 @@
+{
+  "description": "Register true independent end-to-end implementations before using --suite baselines. Do NOT point these commands to paired guard replay.",
+  "baselines": {}
+}

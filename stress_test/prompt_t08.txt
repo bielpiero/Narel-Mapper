@@ -1,3 +1,0 @@
-Añade una puerta directa de 1 metro de ancho entre dormitorio y lavadero. No quiero un pasillo intermedio ni que cambies la posición o las dimensiones de ninguna habitación.
-
-La conexión tiene que ser geométricamente válida y encontrarse en una pared realmente compartida por ambas habitaciones. Comprueba el mapa actual antes de incorporar la puerta.

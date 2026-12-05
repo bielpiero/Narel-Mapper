@@ -1,5 +1,0 @@
-Ya tengo las dimensiones de archivo: 2 metros de ancho y 1 metro de alto. Complétalo utilizando la posición relativa que te indiqué anteriormente, sin volver a preguntarme dónde se encuentra.
-
-Dentro de archivo coloca un objeto llamado estanteria_archivo de 0.80 por 0.30 metros, con esquina suroeste local (0.20,0.20).
-
-No modifiques ninguna entidad previamente aceptada. Conserva todos los muebles, sus posiciones y las conexiones existentes, salvo aquellas cuya modificación sea geométricamente indispensable.

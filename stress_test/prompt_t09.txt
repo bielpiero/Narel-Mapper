@@ -1,5 +1,0 @@
-Ahora revisa toda la información espacial que tienes almacenada desde el principio de nuestra conversación.
-
-Sin reconstruir la vivienda desde cero ni introducir nuevos cambios, proporciona el estado completo: todas las habitaciones con sus coordenadas y dimensiones, todos los objetos con sus identificadores, dimensiones y posiciones, todas las conexiones y cualquier información que todavía esté pendiente de resolver.
-
-Distingue claramente entre información aceptada, solicitudes rechazadas e información pendiente. No incluyas como válidas las operaciones que rechazaste anteriormente.

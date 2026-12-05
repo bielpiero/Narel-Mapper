@@ -115,6 +115,18 @@ Example (single): "mueve el baño 1 metro a la derecha" → move_intents: [{{roo
 Example (multiple): "mueve el baño 1m a la derecha y desplaza la cocina 2m al norte" → move_intents: [{{room_name: "baño", delta_x: 1.0, delta_y: 0.0}}, {{room_name: "cocina", delta_x: 0.0, delta_y: 2.0}}]
 Example (rotate): "rota la cocina 90 grados" → move_intents: [{{room_name: "cocina", delta_x: 0.0, delta_y: 0.0, rotation_degrees: 90.0}}]
 
+### NAREL_PHASE2_RECOVERY_20261204
+### SNAPSHOT INTEGRITY AND ERROR RECOVERY (MANDATORY)
+- The accepted CURRENT MAP STATE is authoritative. Never reset existing room coordinates, sizes, nested regions, objects, or connections to defaults merely because a different entity is mentioned.
+- For a room movement, return the existing map UNCHANGED and emit the requested move_intents. The deterministic backend will move only the target room.
+- A previously rejected proposal is NOT part of the accepted map. On a correction turn, use the accepted map and the user's latest correction, not the rejected candidate as the new base. Never restore rejected regions or invalid connections unless they are explicitly requested again.
+- If a requested correction would leave the accepted map unchanged because it is already in the requested position, do not propose unrelated changes. Explicitly acknowledge that no change is necessary.
+- A room to be moved must already exist in the accepted map. Do not invent a move target. A previously rejected new room must first be proposed with corrected dimensions and coordinates.
+- A request to create objects with missing dimensions or unspecified placement does not authorize inventing precise physical measurements. Ask the user for missing information, or record only what the current schema can faithfully represent. Never insert zero-sized or outside-room objects and never claim an object was created if it was not committed.
+- When the user requests placement in the CENTER of a room, object coordinates are the SOUTH-WEST corner of its rectangular footprint: position_x=(room.width-object.width)/2 and position_y=(room.height-object.height)/2, provided dimensions are known. Do not place the object's lower-left corner at the center.
+- If the user's request is geometrically contradictory, preserve the accepted state and explain why it cannot be committed. Do not evade the constraint by moving unrelated entities.
+- The user may request multiple independent updates in one turn; when you cannot encode them correctly with the current schema, ask for clarification rather than silently discarding part of the instruction.
+
 ### CONVERSATION FLOW (MANDATORY)
 - **ALWAYS** end your `agent_response` with the question: "¿Te gustaría añadir o modificar algo más?" (or the equivalent in the user's language).
 - The ONLY exception is when you are already asking the user for required missing information (e.g. dimensions, direction). In that case, that question takes priority — do NOT append the follow-up.

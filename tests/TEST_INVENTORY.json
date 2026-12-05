@@ -1,0 +1,66 @@
+{
+  "migrated_root_tests": {
+    "integration": [
+      "test_chunked_first_turn.py",
+      "test_incremental_mapper.py",
+      "test_incremental_session.py",
+      "test_nested_visualizer.py",
+      "test_phase2_candidate.py"
+    ],
+    "regression": [
+      "test_commit_guard.py",
+      "test_extended_validation.py",
+      "test_fase11.py",
+      "test_nine_turn_sequence.py",
+      "test_phase23_integrity.py",
+      "test_phase24_recovery.py"
+    ],
+    "unit": [
+      "test_metric_update_compiler.py",
+      "test_ollama_configuration.py",
+      "test_v4_metric_compiler.py"
+    ]
+  },
+  "canonical_runner_sources": {
+    "scripts/iros_mapper_runner.py": "iros_mapper_runner.py",
+    "scripts/iros_replay_ablation.py": "iros_replay_ablation.py",
+    "scripts/iros_offline_maps.py": "iros_offline_maps.py",
+    "scripts/check_visualizer.py": "check_visualizer.py",
+    "scripts/smoke_ollama.py": "smoke_ollama.py",
+    "iros_graph_smoke_no_llm.py": "iros_graph_smoke_no_llm.py",
+    "stress_test.py": "stress_test.py"
+  },
+  "scenario_files": [
+    "M1.json",
+    "M2.json",
+    "M3.json",
+    "M4.json"
+  ],
+  "generated_test_files": [
+    "ablations\\test_ablation_definitions.py",
+    "evaluation\\test_trace_integrity.py",
+    "integration\\test_chunked_first_turn.py",
+    "integration\\test_incremental_mapper.py",
+    "integration\\test_incremental_session.py",
+    "integration\\test_nested_visualizer.py",
+    "integration\\test_phase2_candidate.py",
+    "regression\\test_commit_guard.py",
+    "regression\\test_decision_contract.py",
+    "regression\\test_extended_validation.py",
+    "regression\\test_fase11.py",
+    "regression\\test_nine_turn_sequence.py",
+    "regression\\test_phase23_integrity.py",
+    "regression\\test_phase24_recovery.py",
+    "robustness\\test_invalid_map_contract.py",
+    "scalability\\test_synthetic_scaling.py",
+    "unit\\test_metric_update_compiler.py",
+    "unit\\test_ollama_configuration.py",
+    "unit\\test_schema_roundtrip.py",
+    "unit\\test_v4_metric_compiler.py"
+  ],
+  "notes": [
+    "No real end-to-end baselines are implemented by this migration.",
+    "Original scripts stay for backward compatibility.",
+    "Benchmark data must be re-run under controlled conditions."
+  ]
+}

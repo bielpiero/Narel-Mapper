@@ -10,6 +10,7 @@ It intentionally does not claim physical grounding or collision-free furniture.
 from __future__ import annotations
 
 from copy import deepcopy
+from services.phase23_integrity import inspect_intent
 from dataclasses import dataclass
 from math import isfinite
 from typing import Any
@@ -222,11 +223,15 @@ def validate_map(candidate: dict | None) -> list[ValidationIssue]:
     return issues
 
 
-def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candidate: dict | None = None, forced_errors: list[dict] | None = None, authorization: dict | None = None) -> dict[str, Any]:
+def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candidate: dict | None = None, forced_errors: list[dict] | None = None, authorization: dict | None = None, instruction: str = "", move_intents: list | None = None, response: str = "") -> dict[str, Any]:
     """Atomic commit decision, returning all evidence needed for paired B0/B1 replay."""
     before = deepcopy(previous_map or {})
     after = deepcopy(candidate_map or {})
     issues = validate_map(after)
+    # Check verifiable requested changes independently of geometric validity.
+    for code,detail in inspect_intent(instruction, before, after,
+                                      move_intents=move_intents, response=response):
+        issues.append(ValidationIssue(code, detail))
     if authorization is not None:
         issues.extend(ValidationIssue(e.code, e.detail) for e in validate_scope_fase11(before, after, authorization))
     # Detect explicit passage requests silently discarded by the geometry
@@ -261,7 +266,21 @@ def reconcile_state(state: dict) -> dict:
     """LangGraph last node: validate candidate and replace any invalid state atomically."""
     clamps = state.get("clamped_move_rooms") or []
     forced = [{"code":"C2", "detail":f"Requested coordinates for {name} were clamped; rejecting rather than silently changing the request"} for name in clamps]
-    result = apply_guard(state.get("pre_turn_map"), state.get("semantic_map"), state.get("raw_llm_candidate"), forced_errors=forced, authorization=state.get("edit_authorization"))
+    # NAREL_PHASE2_RECOVERY_20261204: reject unsupported compound move edits.
+    forced.extend(state.get("phase2_forced_errors") or [])
+    result = apply_guard(state.get("pre_turn_map"), state.get("semantic_map"), state.get("raw_llm_candidate"), forced_errors=forced, authorization=state.get("edit_authorization"), instruction=state.get("user_input", ""), move_intents=state.get("move_intents"), response=state.get("agent_response", ""))
+    # NAREL_PHASE24_CORRECTION_V1: an unfulfilled request for clarification
+    # is not an accepted map edit. Keep the last accepted map intact.
+    from services.phase24_recovery import is_missing_data_response
+    if (result["decision"] == "accept" and
+            is_missing_data_response(state.get("user_input", ""),
+                                     state.get("agent_response", ""),
+                                     state.get("pre_turn_map"),
+                                     result["committed_map"])):
+        result["decision"] = "defer"
+        result["committed_map"] = deepcopy(state.get("pre_turn_map") or {})
+        result["validation_errors"] = [{"code":"P24_CLARIFICATION",
+                                        "detail":"The requested operation was not executed; more information is required"}]
     decision = result["decision"]
     # Don't let an invalid new proposal silently become the active spatial map.
     rejected = result["candidate_map"] if decision == "reject" else None
@@ -270,8 +289,11 @@ def reconcile_state(state: dict) -> dict:
         errors = "; ".join(f"{e['code']}: {e['detail']}" for e in result["validation_errors"])
         response = f"No se ha aplicado la propuesta: {errors}. El mapa aceptado permanece intacto. Corrige la propuesta si deseas continuar."
     elif decision == "defer":
-        # pending items are part of M_t; accepted geometry is unchanged.
-        response += " [Actualización pendiente de aclaración; geometría aceptada preservada.]"
+        if any(e.get("code") == "P24_CLARIFICATION" for e in result["validation_errors"]):
+            response += " [No se ha aplicado ningún cambio; falta información para completar la instrucción.]"
+        else:
+            # pending items are part of M_t; accepted geometry is unchanged.
+            response += " [Actualización pendiente de aclaración; geometría aceptada preservada.]"
     history = list(state.get("messages") or [])
     if history and history[-1].get("role") == "assistant":
         history[-1] = {"role":"assistant","content":response}

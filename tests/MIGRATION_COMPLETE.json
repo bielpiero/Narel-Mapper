@@ -1,0 +1,21 @@
+{
+  "original_test_count": 14,
+  "moved_root_scripts": [
+    "check_v4_offline.py",
+    "iros_graph_smoke_no_llm.py",
+    "iros_replay_respuestas_guardadas.py",
+    "stress_test.py"
+  ],
+  "moved_script_tree": true,
+  "moved_output_dirs": [
+    "iros_runs",
+    "iros_replay_v2",
+    "offline_maps",
+    "stress_test"
+  ],
+  "unverified": [
+    "End-to-end baselines require explicit independent implementations",
+    "Scenario expected outcomes are not independently validated ground truth"
+  ],
+  "originals_retained_in_external_backup": true
+}

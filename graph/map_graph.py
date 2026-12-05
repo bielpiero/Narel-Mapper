@@ -2,6 +2,7 @@ from typing import TypedDict, Optional
 import copy
 import json
 from services.commit_guard import reconcile_state as guarded_commit_node
+from services.phase23_integrity import concrete_move, propose_object_repair
 from functools import lru_cache
 from time import perf_counter
 from langgraph.graph import StateGraph, END
@@ -24,6 +25,7 @@ class MapState(TypedDict):
     pre_turn_map: Optional[dict]
     raw_llm_candidate: Optional[dict]
     clamped_move_rooms: list
+    phase2_forced_errors: list
     commit_decision: Optional[str]
     validation_errors: list
     last_candidate_map: Optional[dict]
@@ -155,6 +157,32 @@ def llm_update_map(state: MapState):
 
     raw_llm_candidate = resultado.updated_map.model_dump()
     updated_map = copy.deepcopy(raw_llm_candidate)
+    # NAREL_PHASE2_RECOVERY_20261204
+    # A full-snapshot LLM output is not authoritative when move_intents exists.
+    # The backend must apply the move to the last accepted map, not to
+    # accidental coordinate resets in the language model's proposed snapshot.
+    phase2_forced_errors = []
+    if move_intents:
+        from services.phase2_candidate import isolate_move_candidate
+        updated_map, phase2_forced_errors = isolate_move_candidate(
+            state.get("semantic_map") or {}, updated_map, move_intents)
+    # Phase 2.3: ground simple, explicit metric moves in accepted state.
+    exact_move = concrete_move(state.get("user_input", ""), previous_map)
+    if exact_move is not None:
+        move_intents = [exact_move]
+        updated_map = copy.deepcopy(previous_map)
+        phase2_forced_errors = []
+    # NAREL_PHASE24_CORRECTION_V1: explicit, bounded corrections from accepted state.
+    from services.phase24_recovery import corrected_candidate
+    phase24_correction = corrected_candidate(state.get("user_input", ""), previous_map,
+                                             state.get("rejected_candidate"))
+    if phase24_correction is not None:
+        updated_map, phase24_reply, phase24_kind = phase24_correction
+        move_intents = None
+        phase2_forced_errors = []
+        resultado_response = phase24_reply
+    else:
+        resultado_response = resultado.agent_response
     updated_connections = list(updated_map.get("connections", []))
     updated_blocked = _normalize_blocked_pairs(updated_map.get("blocked_connections", []))
 
@@ -169,13 +197,14 @@ def llm_update_map(state: MapState):
     return {
         **state,
         "semantic_map": updated_map,
-        "agent_response": resultado.agent_response,
+        "agent_response": resultado_response,
         "messages": updated_messages,
         "move_intents": move_intents,
         "last_llm_seconds": llm_seconds,
         "pre_turn_map": copy.deepcopy(previous_map),
         "raw_llm_candidate": copy.deepcopy(raw_llm_candidate),
         "clamped_move_rooms": [],
+        "phase2_forced_errors": phase2_forced_errors,
     }
 
 
@@ -767,6 +796,13 @@ def auto_place_node(state: MapState) -> MapState:
         "pending_rooms": still_pending,
         "connections": connections_base + new_connections,
     }
+
+    # Phase 2.3: repair the position of ONE newly proposed object only
+    # when the user gave no explicit coordinates, and only if a fully validated
+    # alternative exists. Preserve the original candidate in the evidence log.
+    from services.commit_guard import validate_map as _phase23_validate_map
+    updated_map = propose_object_repair(state.get("pre_turn_map"), updated_map,
+                                        state.get("user_input", ""), _phase23_validate_map)
 
     agent_response = state.get("agent_response", "")
 

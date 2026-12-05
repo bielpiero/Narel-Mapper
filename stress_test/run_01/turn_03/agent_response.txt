@@ -1,1 +1,0 @@
-No se aplicó la transacción: Room overlap despacho and dormitorio; Overlapping sibling regions dormitorio and despacho (2.000 x 5.000 m). El estado anterior permanece intacto.

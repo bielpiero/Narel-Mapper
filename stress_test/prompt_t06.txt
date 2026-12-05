@@ -1,9 +1,0 @@
-Necesito aplicar tres modificaciones a la vez, como una única operación indivisible:
-
-1. Amplía salon de 6 a 7 metros de ancho, manteniendo su esquina suroeste en (1,1) y su altura de 5 metros.
-2. Desplaza mesa_salon exactamente 0.20 metros hacia el este respecto a su posición actual.
-3. Desplaza silla_sur exactamente 0.20 metros hacia el sur respecto a su posición actual.
-
-Las tres modificaciones forman una sola transacción: no quiero que se aplique únicamente una parte. Tampoco autorizo desplazar, redimensionar ni eliminar otras entidades para hacer espacio.
-
-Comprueba las restricciones espaciales del conjunto antes de incorporar la transacción al mapa persistente. Indícame el resultado.

@@ -1,1 +1,0 @@
-Operaciones métricas interpretadas para validación.
