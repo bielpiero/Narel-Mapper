@@ -27,6 +27,7 @@ class MapState(TypedDict):
     clamped_move_rooms: list
     phase2_forced_errors: list
     commit_decision: Optional[str]
+    semantic_outcome: Optional[str]  # NAREL_PHASE26_DIAGNOSTICS_V1; retained by LangGraph
     validation_errors: list
     last_candidate_map: Optional[dict]
     last_pre_turn_map: Optional[dict]
@@ -183,6 +184,9 @@ def llm_update_map(state: MapState):
         resultado_response = phase24_reply
     else:
         resultado_response = resultado.agent_response
+    # NAREL_PHASE27_M4_INTEGRITY_V1
+    from services.phase27_integrity import preserve_connection_metadata
+    updated_map = preserve_connection_metadata(previous_map, updated_map, state.get("user_input", ""))
     updated_connections = list(updated_map.get("connections", []))
     updated_blocked = _normalize_blocked_pairs(updated_map.get("blocked_connections", []))
 

@@ -98,6 +98,7 @@ def process_message(user_message: str, authorization: dict | None = None) -> dic
         return {
             "agent_response": _graph_state["agent_response"],
             "semantic_map": _graph_state["semantic_map"],
+            "semantic_outcome": _graph_state.get("semantic_outcome"),  # NAREL_PHASE25_SEMANTIC_CONTRACT_V1
             "commit_decision": _graph_state.get("commit_decision"),
             "validation_errors": copy.deepcopy(_graph_state.get("validation_errors", [])),
             "last_candidate_map": copy.deepcopy(_graph_state.get("last_candidate_map")),

@@ -1,3 +1,4 @@
+# NAREL_PHASE26_DIAGNOSTICS_V1 - recognize explicit Spanish "al norte/sur/este/oeste"
 """Conservative, auditable post-condition checks for NAREL-Mapper legacy mode.
 
 This module does not use a model, assume a benchmark-specific room name, or
@@ -36,7 +37,7 @@ def concrete_move(text, before):
         return None
     pattern = (r'\b(mueve|desplaza|move|shift)\s+(?:la\s+|el\s+|the\s+)?'
                r'([\w-]+)\s+(\d+(?:[.,]\d+)?)\s*(?:metros?|m|meters?)\s+'
-               r'(?:hacia\s+|to\s+the\s+)?(?:el\s+|the\s+)?'
+               r'(?:hacia\s+|al\s+|a\s+la\s+|to\s+the\s+)?(?:el\s+|the\s+)?'
                r'(norte|sur|este|oeste|north|south|east|west)\b')
     matches = list(re.finditer(pattern, line))
     if len(matches) != 1:

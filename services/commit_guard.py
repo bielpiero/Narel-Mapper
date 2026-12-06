@@ -246,6 +246,9 @@ def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candi
             issues.append(ValidationIssue("C4", f"Explicitly proposed connection was discarded by geometry processing: {sorted(str(p) for p in pair)}"))
     for e in (forced_errors or []):
         issues.append(ValidationIssue(e["code"], e["detail"]))
+    # NAREL_PHASE27_M4_INTEGRITY_V1
+    from services.phase27_integrity import improve_door_issue
+    issues = improve_door_issue(issues, instruction, before, after)
     if issues:
         decision = "reject"
         committed = before
@@ -269,6 +272,15 @@ def reconcile_state(state: dict) -> dict:
     # NAREL_PHASE2_RECOVERY_20261204: reject unsupported compound move edits.
     forced.extend(state.get("phase2_forced_errors") or [])
     result = apply_guard(state.get("pre_turn_map"), state.get("semantic_map"), state.get("raw_llm_candidate"), forced_errors=forced, authorization=state.get("edit_authorization"), instruction=state.get("user_input", ""), move_intents=state.get("move_intents"), response=state.get("agent_response", ""))
+    # A missing-data-only request is deferred, not treated as an inconsistent edit.
+    if (result["decision"] == "reject"
+            and len(result["validation_errors"]) == 1
+            and result["validation_errors"][0].get("code") == "P23_CLARIFY"
+            and result["candidate_map"] == (state.get("pre_turn_map") or {})):
+        result["decision"] = "defer"
+        result["committed_map"] = deepcopy(state.get("pre_turn_map") or {})
+        result["validation_errors"] = [{"code": "P27_CLARIFICATION",
+                                        "detail": "Requested objects need additional dimensions; no object was committed"}]
     # NAREL_PHASE24_CORRECTION_V1: an unfulfilled request for clarification
     # is not an accepted map edit. Keep the last accepted map intact.
     from services.phase24_recovery import is_missing_data_response
@@ -281,6 +293,9 @@ def reconcile_state(state: dict) -> dict:
         result["committed_map"] = deepcopy(state.get("pre_turn_map") or {})
         result["validation_errors"] = [{"code":"P24_CLARIFICATION",
                                         "detail":"The requested operation was not executed; more information is required"}]
+    # NAREL_PHASE25_SEMANTIC_CONTRACT_V1
+    from services.phase25_semantics import assess_turn
+    result, phase25_outcome, phase25_response = assess_turn(state, result)
     decision = result["decision"]
     # Don't let an invalid new proposal silently become the active spatial map.
     rejected = result["candidate_map"] if decision == "reject" else None
@@ -294,6 +309,8 @@ def reconcile_state(state: dict) -> dict:
         else:
             # pending items are part of M_t; accepted geometry is unchanged.
             response += " [Actualización pendiente de aclaración; geometría aceptada preservada.]"
+    if phase25_response is not None:
+        response = phase25_response
     history = list(state.get("messages") or [])
     if history and history[-1].get("role") == "assistant":
         history[-1] = {"role":"assistant","content":response}
@@ -304,6 +321,7 @@ def reconcile_state(state: dict) -> dict:
             "semantic_map":result["committed_map"],
             "agent_response":response,
             "messages":history,
+            "semantic_outcome": phase25_outcome,
             "commit_decision":decision,
             "validation_errors":result["validation_errors"],
             "last_candidate_map":result["candidate_map"],

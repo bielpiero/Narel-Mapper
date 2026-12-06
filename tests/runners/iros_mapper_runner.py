@@ -1,3 +1,5 @@
+# NAREL_PHASE26_DIAGNOSTICS_V1
+# NAREL_PHASE25_SEMANTIC_CONTRACT_V1
 """NAREL-Mapper / IROS 2027: reproducible conversational pilot runner.
 
 Run inside or beside the checked-out upstream repository. It invokes the ORIGINAL
@@ -139,15 +141,14 @@ def get_git_revision(path: Path):
 
 def main():
     ap=argparse.ArgumentParser(description="Run NAREL-Mapper turn sequences and capture LLM candidates, backend states, audit and PNGs")
-    ap.add_argument("--repo", required=True, type=Path, help="Path to the checked-out original Narel-Mapper GitHub repository")
     ap.add_argument("--scenario",default="M4",help="M1, M2, M3, M4 or all")
     ap.add_argument("--out",type=Path,default=Path(__file__).resolve().parent / "iros_mapper_runs")
     ap.add_argument("--no-images",action="store_true")
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[1]
-    repo=args.repo.resolve()
+    repo=Path.cwd().resolve()
     if not (repo/"graph/map_graph.py").is_file() or not (repo/"services/map_generator.py").is_file():
-        ap.error(f"Repository code not found at {repo}. Use --repo pointing to the clone.")
+        ap.error(f"Run this script from the Narel-Mapper repository root: {repo}")
     os.chdir(repo)
     sys.path.insert(0,str(repo))
     from services import map_generator as svc
@@ -197,6 +198,8 @@ def main():
             tic=time.perf_counter()
             result=svc.process_message(item["prompt"])
             elapsed=round(time.perf_counter()-tic,3)
+            if result.get("commit_decision") is not None and result.get("semantic_outcome") is None:
+                raise RuntimeError(f"Phase 2.6: {sid}/turn {t} lacks semantic_outcome. Check MapState typing and Phase 2.5 installation.")
             after=native(svc.get_runtime_snapshot()["graph_state"])
             raw=capture["candidate"]
             candidate_map=raw.get("updated_map") if raw else None
@@ -212,7 +215,7 @@ def main():
                  "candidate_audit":audit_map(candidate_map),"backend_state":actual_map,
                  "post_layout_candidate":result.get("last_candidate_map"),
                  "recorded_pre_turn_map":result.get("last_pre_turn_map"),
-                 "guard_decision":result.get("commit_decision"),
+                 "semantic_outcome":result.get("semantic_outcome"), "guard_decision":result.get("commit_decision"),
                  "guard_validation_errors":result.get("validation_errors",[]),
                  "backend_audit":audit_map(actual_map),"agent_response":result.get("agent_response"),
                  "unrelated_rooms_modified":modified_unrelated,
@@ -227,7 +230,7 @@ def main():
                             "backend_issues":audit_map(actual_map)["issue_count"],"placed_rooms":audit_map(actual_map)["room_count"],
                             "pending_rooms":audit_map(actual_map)["pending_count"],"unrelated_room_changes":len(modified_unrelated),
                             "llm_output_recorded":bool(raw),
-                            "guard_decision":result.get("commit_decision")})
+                            "semantic_outcome":result.get("semantic_outcome"), "guard_decision":result.get("commit_decision")})
             print(f" {t:02d} | rooms={audit_map(actual_map)['room_count']} | decision={result.get('commit_decision')} | backend issues={audit_map(actual_map)['issue_count']} | {elapsed}s",flush=True)
         (out/"full_trace.json").write_text(json.dumps(logs,indent=2,ensure_ascii=False),encoding="utf-8")
     with open(output/"summary.csv","w",newline="",encoding="utf-8") as fh:

@@ -1,3 +1,4 @@
+# NAREL_PHASE26_DIAGNOSTICS_V1
 """Unified NAREL-Mapper test orchestration. Launch from repository root.
 
 No expensive model calls unless --suite pilot/full/heavy/stress/baselines is selected.
@@ -21,7 +22,6 @@ def execute(command, cwd, env=None):
 
 def main():
     ap=argparse.ArgumentParser(description='NAREL-Mapper consolidated validation and experimental suites')
-    ap.add_argument('--repo',required=True,type=Path)
     ap.add_argument('--suite',required=True,choices=('quick','unit','integration','regression','robustness','pilot','full','heavy','stress','ablations','scaling','audit','baselines'))
     ap.add_argument('--runs',type=int,default=None,help='Independent repeats, defaults: pilot=1, full=1, heavy=3, stress=3')
     ap.add_argument('--out',type=Path,default=None)
@@ -30,8 +30,8 @@ def main():
     ap.add_argument('--sizes',nargs='+',type=int,default=[3,5,8,15,30,60,120])
     ap.add_argument('--model',default=None,help='Optional Ollama model override (requires provider=ollama); model must already be installed')
     args=ap.parse_args()
-    root=args.repo.resolve()
-    if not (root/'graph/map_graph.py').is_file():ap.error('Invalid --repo: graph/map_graph.py not found')
+    root=Path.cwd().resolve()
+    if not (root/'graph/map_graph.py').is_file():ap.error('Run this command from the Narel-Mapper repository root')
     if args.runs is not None and args.runs<1:ap.error('--runs must be positive')
     default_out=root/'tests'/'outputs'/args.suite
     output=(args.out or default_out).resolve()
@@ -59,7 +59,7 @@ def main():
             execute_ablations(py,root,env,output)
         return
     if args.suite=='baselines':
-        execute([py,TESTS/'baselines'/'run_baselines.py','--repo',root,'--out',output],root,env)
+        execute([py,TESTS/'baselines'/'run_baselines.py','--out',output],root,env)
         return
     if args.suite=='stress':
         n=args.runs or 3
@@ -81,7 +81,7 @@ def main():
             scenario_target=runroot if scenario=='all' else runroot/scenario
             if scenario_target.exists() and any(scenario_target.iterdir()):
                 raise SystemExit(f'Output already exists and is not empty: {scenario_target}. Choose a new --out to avoid overwriting runs.')
-            command=[py,HERE/'iros_mapper_runner.py','--repo',root,'--scenario',scenario,'--out',destination]
+            command=[py,HERE/'iros_mapper_runner.py','--scenario',scenario,'--out',destination]
             if args.no_images:command.append('--no-images')
             execute(command,root,env)
         if args.suite in ('full','heavy'):
