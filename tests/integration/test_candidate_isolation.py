@@ -1,5 +1,5 @@
 from copy import deepcopy
-from services.phase2_candidate import isolate_move_candidate
+from services.candidate_isolation import isolate_move_candidate
 
 
 def _base():

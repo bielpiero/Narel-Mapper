@@ -1,7 +1,7 @@
 """Pure offline regression tests for Phase 2.5. No Ollama required."""
 from copy import deepcopy
 
-from services.phase25_semantics import assess_turn
+from services.semantic_outcomes import assess_turn
 
 
 def room(name,x,y,w,h):

@@ -10,12 +10,12 @@ It intentionally does not claim physical grounding or collision-free furniture.
 from __future__ import annotations
 
 from copy import deepcopy
-from services.phase23_integrity import inspect_intent
+from services.instruction_integrity import inspect_intent
 from dataclasses import dataclass
 from math import isfinite
 from typing import Any
 from services.extended_validation import validate_objects, validate_edit_scope
-from services.fase11_checks import validate_clearances, validate_scope_fase11
+from services.edit_scope_validation import validate_clearances, validate_scope_fase11
 
 OVERLAP_TOL = 1e-3
 CONNECTION_TOL = 0.05
@@ -228,6 +228,9 @@ def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candi
     before = deepcopy(previous_map or {})
     after = deepcopy(candidate_map or {})
     issues = validate_map(after)
+    from services.explicit_object_integrity import guard_explicit_object
+    for code, detail in guard_explicit_object(instruction, after):
+        issues.append(ValidationIssue(code, detail))
     # Check verifiable requested changes independently of geometric validity.
     for code,detail in inspect_intent(instruction, before, after,
                                       move_intents=move_intents, response=response):
@@ -246,8 +249,7 @@ def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candi
             issues.append(ValidationIssue("C4", f"Explicitly proposed connection was discarded by geometry processing: {sorted(str(p) for p in pair)}"))
     for e in (forced_errors or []):
         issues.append(ValidationIssue(e["code"], e["detail"]))
-    # NAREL_PHASE27_M4_INTEGRITY_V1
-    from services.phase27_integrity import improve_door_issue
+    from services.connection_integrity import improve_door_issue
     issues = improve_door_issue(issues, instruction, before, after)
     if issues:
         decision = "reject"
@@ -270,7 +272,7 @@ def reconcile_state(state: dict) -> dict:
     clamps = state.get("clamped_move_rooms") or []
     forced = [{"code":"C2", "detail":f"Requested coordinates for {name} were clamped; rejecting rather than silently changing the request"} for name in clamps]
     # NAREL_PHASE2_RECOVERY_20261204: reject unsupported compound move edits.
-    forced.extend(state.get("phase2_forced_errors") or [])
+    forced.extend(state.get("candidate_forced_errors") or [])
     result = apply_guard(state.get("pre_turn_map"), state.get("semantic_map"), state.get("raw_llm_candidate"), forced_errors=forced, authorization=state.get("edit_authorization"), instruction=state.get("user_input", ""), move_intents=state.get("move_intents"), response=state.get("agent_response", ""))
     # A missing-data-only request is deferred, not treated as an inconsistent edit.
     if (result["decision"] == "reject"
@@ -281,9 +283,8 @@ def reconcile_state(state: dict) -> dict:
         result["committed_map"] = deepcopy(state.get("pre_turn_map") or {})
         result["validation_errors"] = [{"code": "P27_CLARIFICATION",
                                         "detail": "Requested objects need additional dimensions; no object was committed"}]
-    # NAREL_PHASE24_CORRECTION_V1: an unfulfilled request for clarification
     # is not an accepted map edit. Keep the last accepted map intact.
-    from services.phase24_recovery import is_missing_data_response
+    from services.correction_recovery import is_missing_data_response
     if (result["decision"] == "accept" and
             is_missing_data_response(state.get("user_input", ""),
                                      state.get("agent_response", ""),
@@ -293,8 +294,7 @@ def reconcile_state(state: dict) -> dict:
         result["committed_map"] = deepcopy(state.get("pre_turn_map") or {})
         result["validation_errors"] = [{"code":"P24_CLARIFICATION",
                                         "detail":"The requested operation was not executed; more information is required"}]
-    # NAREL_PHASE25_SEMANTIC_CONTRACT_V1
-    from services.phase25_semantics import assess_turn
+    from services.semantic_outcomes import assess_turn
     result, phase25_outcome, phase25_response = assess_turn(state, result)
     decision = result["decision"]
     # Don't let an invalid new proposal silently become the active spatial map.

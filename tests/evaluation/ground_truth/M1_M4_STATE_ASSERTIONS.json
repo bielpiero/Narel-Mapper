@@ -1,0 +1,1292 @@
+{
+  "schema_version": 1,
+  "provenance": "Manually authored draft expected-state constraints based on original scenario instructions, never copied from observed backend states. Verify each claim independently before changing status to verified.",
+  "turns": [
+    {
+      "scenario": "M1",
+      "turn": 1,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "global",
+          "field": "name",
+          "op": "equals",
+          "value": "ViviendaM1"
+        },
+        {
+          "kind": "global",
+          "field": "width",
+          "op": "equals",
+          "value": 12
+        },
+        {
+          "kind": "global",
+          "field": "height",
+          "op": "equals",
+          "value": 12
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M1",
+      "turn": 2,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "salón",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "position_x",
+          "op": "equals",
+          "value": 1
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "position_y",
+          "op": "equals",
+          "value": 1
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M1",
+      "turn": 3,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "cocina",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_x",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_y",
+          "op": "equals",
+          "value": 1
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "width",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M1",
+      "turn": 4,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "position_x",
+          "op": "equals",
+          "value": 1
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "position_y",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "width",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "height",
+          "op": "equals",
+          "value": 3
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M1",
+      "turn": 5,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "position_x",
+          "op": "equals",
+          "value": 1
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "position_y",
+          "op": "equals",
+          "value": 5.5
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "width",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "height",
+          "op": "equals",
+          "value": 3
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M2",
+      "turn": 1,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "global",
+          "field": "name",
+          "op": "equals",
+          "value": "ViviendaM2"
+        },
+        {
+          "kind": "global",
+          "field": "width",
+          "op": "equals",
+          "value": 18
+        },
+        {
+          "kind": "global",
+          "field": "height",
+          "op": "equals",
+          "value": 16
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M2",
+      "turn": 2,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "salón",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "position_x",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "position_y",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "width",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "height",
+          "op": "equals",
+          "value": 5
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M2",
+      "turn": 3,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [],
+      "notes": "Incomplete bedroom dimensions: state no-op alone does not establish clarification quality."
+    },
+    {
+      "scenario": "M2",
+      "turn": 4,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "position_x",
+          "op": "equals",
+          "value": 8
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "position_y",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M2",
+      "turn": 5,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "cocina",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_x",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_y",
+          "op": "equals",
+          "value": 8
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "width",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "height",
+          "op": "equals",
+          "value": 3
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M2",
+      "turn": 6,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "baño",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "baño",
+          "field": "parent",
+          "op": "equals",
+          "value": "dormitorio"
+        },
+        {
+          "kind": "room",
+          "name": "baño",
+          "field": "position_x",
+          "op": "equals",
+          "value": 0.5
+        },
+        {
+          "kind": "room",
+          "name": "baño",
+          "field": "position_y",
+          "op": "equals",
+          "value": 0.5
+        },
+        {
+          "kind": "room",
+          "name": "baño",
+          "field": "width",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "kind": "room",
+          "name": "baño",
+          "field": "height",
+          "op": "equals",
+          "value": 2
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M2",
+      "turn": 7,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "field": "position_x",
+          "op": "equals",
+          "value": 12
+        },
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "field": "position_y",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "field": "width",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M2",
+      "turn": 8,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [],
+      "notes": "Furniture placement requires reviewing object shape and coordinates."
+    },
+    {
+      "scenario": "M3",
+      "turn": 1,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "global",
+          "field": "name",
+          "op": "equals",
+          "value": "LaboratorioM3"
+        },
+        {
+          "kind": "global",
+          "field": "width",
+          "op": "equals",
+          "value": 24
+        },
+        {
+          "kind": "global",
+          "field": "height",
+          "op": "equals",
+          "value": 24
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 2,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "salón",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "position_x",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "position_y",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "width",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "salón",
+          "field": "height",
+          "op": "equals",
+          "value": 5
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 3,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "cocina",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_x",
+          "op": "equals",
+          "value": 8
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_y",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 4,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "dormitorio_1",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio_1",
+          "field": "position_x",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio_1",
+          "field": "position_y",
+          "op": "equals",
+          "value": 8
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio_1",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio_1",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 5,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "dormitorio_2",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio_2",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "dormitorio_2",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 6,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "oficina",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "oficina",
+          "field": "position_x",
+          "op": "equals",
+          "value": 14
+        },
+        {
+          "kind": "room",
+          "name": "oficina",
+          "field": "position_y",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "oficina",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "oficina",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 7,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "almacén",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "almacén",
+          "field": "position_x",
+          "op": "equals",
+          "value": 18
+        },
+        {
+          "kind": "room",
+          "name": "almacén",
+          "field": "position_y",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "almacén",
+          "field": "width",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "almacén",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 8,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "position_x",
+          "op": "equals",
+          "value": 14
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "position_y",
+          "op": "equals",
+          "value": 11
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "width",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "height",
+          "op": "equals",
+          "value": 5
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 9,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "field": "position_x",
+          "op": "equals",
+          "value": 20
+        },
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "field": "position_y",
+          "op": "equals",
+          "value": 11
+        },
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "field": "width",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "kind": "room",
+          "name": "pasillo",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 10,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [],
+      "notes": "Furniture placement requires object-level assertions."
+    },
+    {
+      "scenario": "M3",
+      "turn": 11,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "cocina",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_x",
+          "op": "equals",
+          "value": 8
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_y",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 12,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "cocina",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_x",
+          "op": "equals",
+          "value": 8
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "position_y",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "cocina",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 13,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "position_x",
+          "op": "equals",
+          "value": 14
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "position_y",
+          "op": "equals",
+          "value": 11
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "width",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "height",
+          "op": "equals",
+          "value": 5
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 14,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "position_x",
+          "op": "equals",
+          "value": 14
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "position_y",
+          "op": "equals",
+          "value": 11
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "width",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "laboratorio",
+          "field": "height",
+          "op": "equals",
+          "value": 5
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 15,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "connection",
+          "rooms": [
+            "oficina",
+            "cocina"
+          ],
+          "op": "absent"
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M3",
+      "turn": 16,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "connection",
+          "rooms": [
+            "oficina",
+            "cocina"
+          ],
+          "op": "absent"
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M4",
+      "turn": 1,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "global",
+          "field": "name",
+          "op": "equals",
+          "value": "EspacioM4"
+        },
+        {
+          "kind": "global",
+          "field": "width",
+          "op": "equals",
+          "value": 16
+        },
+        {
+          "kind": "global",
+          "field": "height",
+          "op": "equals",
+          "value": 16
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M4",
+      "turn": 2,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [],
+      "notes": "Missing dimensions; decision and non-mutation require independent adjudication."
+    },
+    {
+      "scenario": "M4",
+      "turn": 3,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "living_room",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "living_room",
+          "field": "position_x",
+          "op": "equals",
+          "value": 5.5
+        },
+        {
+          "kind": "room",
+          "name": "living_room",
+          "field": "position_y",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "living_room",
+          "field": "width",
+          "op": "equals",
+          "value": 5
+        },
+        {
+          "kind": "room",
+          "name": "living_room",
+          "field": "height",
+          "op": "equals",
+          "value": 6
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M4",
+      "turn": 4,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [],
+      "notes": "Partial sofa size provided; clarification quality must be assessed separately."
+    },
+    {
+      "scenario": "M4",
+      "turn": 5,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [],
+      "notes": "Table and chair were not created in prior state; response quality needs human adjudication."
+    },
+    {
+      "scenario": "M4",
+      "turn": 6,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "kitchen",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "kitchen",
+          "field": "position_x",
+          "op": "equals",
+          "value": 5.5
+        },
+        {
+          "kind": "room",
+          "name": "kitchen",
+          "field": "position_y",
+          "op": "equals",
+          "value": 11
+        },
+        {
+          "kind": "room",
+          "name": "kitchen",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "kitchen",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M4",
+      "turn": 7,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "room_1",
+          "op": "absent"
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M4",
+      "turn": 8,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "room_1",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "room_1",
+          "field": "position_x",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "kind": "room",
+          "name": "room_1",
+          "field": "position_y",
+          "op": "equals",
+          "value": 12
+        },
+        {
+          "kind": "room",
+          "name": "room_1",
+          "field": "width",
+          "op": "equals",
+          "value": 3
+        },
+        {
+          "kind": "room",
+          "name": "room_1",
+          "field": "height",
+          "op": "equals",
+          "value": 3
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M4",
+      "turn": 9,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "connection",
+          "rooms": [
+            "room_1",
+            "kitchen"
+          ],
+          "op": "absent"
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M4",
+      "turn": 10,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "room",
+          "name": "room_1",
+          "op": "exists"
+        },
+        {
+          "kind": "room",
+          "name": "room_1",
+          "field": "position_x",
+          "op": "equals",
+          "value": 1.5
+        },
+        {
+          "kind": "room",
+          "name": "room_1",
+          "field": "position_y",
+          "op": "equals",
+          "value": 11
+        },
+        {
+          "kind": "room",
+          "name": "room_1",
+          "field": "width",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "room_1",
+          "field": "height",
+          "op": "equals",
+          "value": 4
+        },
+        {
+          "kind": "room",
+          "name": "bathroom",
+          "op": "exists"
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    },
+    {
+      "scenario": "M4",
+      "turn": 11,
+      "status": "draft",
+      "reviewer": null,
+      "assertions": [
+        {
+          "kind": "connection",
+          "rooms": [
+            "bathroom",
+            "room_1"
+          ],
+          "op": "exists"
+        }
+      ],
+      "notes": "Proposed state expectations inferred from original user instruction; verify before using in paper."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 """Evaluation-contract tests: commit status is not a semantic success metric."""
 
-from services.phase25_semantics import assess_turn
+from services.semantic_outcomes import assess_turn
 
 
 def test_changed_state_without_ground_truth_is_unverified():

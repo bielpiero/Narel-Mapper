@@ -1,4 +1,3 @@
-# NAREL_PHASE26_DIAGNOSTICS_V1
 """Execute separately implemented, explicitly registered end-to-end baselines.
 
 Will fail rather than fabricating a baseline from a guarded replay.

@@ -1,0 +1,792 @@
+{
+  "schema_version": "phase30-v1",
+  "source": "Human-reviewed scenario oracle; only verified entries scored",
+  "warning": "Never promote the draft to verified based on accept/reject, semantic_outcome or backend state alone.",
+  "turns": [
+    {
+      "scenario": "M1",
+      "turn": 1,
+      "instruction": "Define un espacio global llamado ViviendaM1 de 12 por 12 metros. No crees habitaciones todavía.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Defined the overall space **ViviendaM1** with dimensions of 12 x 12 meters.",
+      "authorized_room_edits": [],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check name and exact dimensions, no rooms",
+      "proposed_expected_behavior": "Establish global_space ViviendaM1 12x12 m; no rooms",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M1",
+      "turn": 2,
+      "instruction": "Añade un salón de 4 por 4 metros en la posición (1,1).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "added the **living room**, with dimensions of 4 x 4 meters, at position (1, 1)",
+      "authorized_room_edits": [
+        "salón"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check exact room coordinates and dimensions",
+      "proposed_expected_behavior": "Create salon 4x4 at (1,1)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M1",
+      "turn": 3,
+      "instruction": "Añade una cocina de 3 por 4 metros inmediatamente al este del salón, sin separación.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "added the **kitchen**, measuring 3 x 4 meters, positioned to the east of the **living room** with no separation (gap=0.0)",
+      "authorized_room_edits": [
+        "cocina"
+      ],
+      "authorized_connection_edits": [
+        "salón|cocina"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Wall relation may be auto-generated; verify no overlap",
+      "proposed_expected_behavior": "Create cocina 3x4 immediately east of salon, gap 0",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M1",
+      "turn": 4,
+      "instruction": "Añade un dormitorio de 3 por 3 metros al norte del salón, sin separación.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "added the **bedroom**, measuring 3 x 3 meters, positioned to the north of the **living room**, with no separation (gap=0.0)",
+      "authorized_room_edits": [
+        "dormitorio"
+      ],
+      "authorized_connection_edits": [
+        "dormitorio|salón"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Inspect shared wall and geometry",
+      "proposed_expected_behavior": "Create dormitorio 3x3 immediately north of salon, gap 0",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M1",
+      "turn": 5,
+      "instruction": "Mueve el dormitorio 0.5 metros hacia el norte. No modifiques las demás habitaciones.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "moved the **bedroom** 0.5 meters to the north.",
+      "authorized_room_edits": [
+        "dormitorio"
+      ],
+      "authorized_connection_edits": [
+        "dormitorio|salón"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Removal of an invalidated traversal relation is a justified dependency",
+      "proposed_expected_behavior": "Move dormitorio north by 0.5 m, preserving other rooms",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M2",
+      "turn": 1,
+      "instruction": "Define un espacio global llamado ViviendaM2 de 18 por 16 metros y no añadas habitaciones.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "the overall space **ViviendaM2** is defined with dimensions of 18 meters in width by 16 meters in height",
+      "authorized_room_edits": [],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Exact global dimensions and empty rooms",
+      "proposed_expected_behavior": "Create ViviendaM2 global_space 18x16 m, no rooms",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M2",
+      "turn": 2,
+      "instruction": "Añade un salón de 5 por 5 metros con esquina inferior izquierda en (3,3).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "the **lounge** has been added, with dimensions of 5 meters in width by 5 meters in height, positioned at coordinates (3, 3)",
+      "authorized_room_edits": [
+        "salón"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Exact placement and dimensions",
+      "proposed_expected_behavior": "Create salón 5x5 at (3,3)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M2",
+      "turn": 3,
+      "instruction": "Añade un dormitorio, pero todavía no sé sus dimensiones.",
+      "review_status": "verified",
+      "fidelity": "not_applicable",
+      "reviewer": "BPA",
+      "evidence": "Bedroom not added, waiting for dimensions",
+      "authorized_room_edits": [
+        "dormitorio"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "defer",
+      "state_assertions": [],
+      "annotation_notes": "Must not create a placed room with invented dimensions",
+      "proposed_expected_behavior": "Record dormitorio as pending; dimensions unspecified",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M2",
+      "turn": 4,
+      "instruction": "El dormitorio pendiente mide 4 por 4 metros y está inmediatamente al este del salón.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "the **bedroom** has been added, with dimensions of 4 meters in width by 4 meters in height",
+      "authorized_room_edits": [
+        "dormitorio"
+      ],
+      "authorized_connection_edits": [
+        "dormitorio|salón"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Pending entry should resolve, no unrelated edits",
+      "proposed_expected_behavior": "Resolve pending dormitorio 4x4 immediately east of salón",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M2",
+      "turn": 5,
+      "instruction": "Añade una cocina de 3 por 3 metros directamente al norte del salón.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "the **kitchen** has been added, with dimensions of 3 meters in width by 3 meters in height",
+      "authorized_room_edits": [
+        "cocina"
+      ],
+      "authorized_connection_edits": [
+        "cocina|salón"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check metric adjacency",
+      "proposed_expected_behavior": "Add cocina 3x3 north of salón",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M2",
+      "turn": 6,
+      "instruction": "Añade un baño de 2 por 2 metros anidado dentro del dormitorio, en coordenadas locales (0.5,0.5).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Added Bathroom inside bedroom",
+      "authorized_room_edits": [
+        "dormitorio",
+        "baño"
+      ],
+      "authorized_connection_edits": [
+        "baño|dormitorio"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check nesting, dimensions and local reference frame",
+      "proposed_expected_behavior": "Add nested baño 2x2 at local (0.5,0.5) inside dormitorio",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M2",
+      "turn": 7,
+      "instruction": "Añade un pasillo de 2 por 4 metros con esquina inferior izquierda en (12,3).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Added hallway",
+      "authorized_room_edits": [
+        "pasillo"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check coordinates and dimensions",
+      "proposed_expected_behavior": "Add pasillo 2x4 with origin (12,3)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M2",
+      "turn": 8,
+      "instruction": "Añade una mesa de 1 por 1 metros en el centro del salón. No muevas las otras regiones.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "A 1x1 m table was added to the lounge, preserving the existing room geometry",
+      "authorized_room_edits": [
+        "salón",
+        "mesa"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check room coordinate preservation and object centered placement",
+      "proposed_expected_behavior": "Add mesa 1x1 in center of salón; leave other regions untouched",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 1,
+      "instruction": "Crea el espacio global LaboratorioM3, de 24 por 24 metros. Sin habitaciones inicialmente.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Lab area created",
+      "authorized_room_edits": [],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "No fabricated rooms",
+      "proposed_expected_behavior": "Create LaboratorioM3 global_space 24x24 m; no rooms",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 2,
+      "instruction": "Crea salón de 5 por 5 metros con origen (3,3).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Salon created",
+      "authorized_room_edits": [
+        "salón"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check exact origin",
+      "proposed_expected_behavior": "Create salón 5x5 at (3,3)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 3,
+      "instruction": "Añade cocina de 4 por 4 metros inmediatamente al este del salón.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Kitchen added",
+      "authorized_room_edits": [
+        "cocina"
+      ],
+      "authorized_connection_edits": [
+        "cocina|salón"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check adjacency",
+      "proposed_expected_behavior": "Add cocina 4x4 east of salón with zero gap",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 4,
+      "instruction": "Añade dormitorio_1 de 4 por 4 metros al norte del salón.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Added Room 1",
+      "authorized_room_edits": [
+        "dormitorio_1"
+      ],
+      "authorized_connection_edits": [
+        "dormitorio_1|salón"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check adjacency",
+      "proposed_expected_behavior": "Add dormitorio_1 4x4 north of salón",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 5,
+      "instruction": "Añade dormitorio_2 de 4 por 4 metros al este de dormitorio_1.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Added Room 2",
+      "authorized_room_edits": [
+        "dormitorio_2"
+      ],
+      "authorized_connection_edits": [
+        "dormitorio_1|dormitorio_2"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check placement",
+      "proposed_expected_behavior": "Add dormitorio_2 4x4 east of dormitorio_1",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 6,
+      "instruction": "Añade oficina de 4 por 4 metros con origen (14,4).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Added office",
+      "authorized_room_edits": [
+        "oficina"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check dimensions and origin",
+      "proposed_expected_behavior": "Add oficina 4x4 at (14,4)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 7,
+      "instruction": "Añade almacén de 3 por 4 metros en la posición (18,4).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Warehouse added",
+      "authorized_room_edits": [
+        "almacén"
+      ],
+      "authorized_connection_edits": [
+        "almacén|oficina"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check origin",
+      "proposed_expected_behavior": "Add almacén 3x4 at (18,4)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 8,
+      "instruction": "Añade laboratorio de 5 por 5 metros en (14,11).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "The laboratory was created and retained in the accepted semantic map",
+      "authorized_room_edits": [
+        "laboratorio"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check origin",
+      "proposed_expected_behavior": "Add laboratorio 5x5 at (14,11)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 9,
+      "instruction": "Añade un pasillo de 2 por 4 metros en (20,11).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Hallway added",
+      "authorized_room_edits": [
+        "pasillo"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check origin",
+      "proposed_expected_behavior": "Add pasillo 2x4 at (20,11)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 10,
+      "instruction": "Añade una mesa de 1 por 1 metros al salón.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "The table was added to the living room without moving existing rooms.",
+      "authorized_room_edits": [
+        "salón",
+        "mesa"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "No coordinate specified for object: check containment and size, not arbitrary centering",
+      "proposed_expected_behavior": "Add mesa 1x1 inside salón",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 11,
+      "instruction": "Mueve cocina 3 metros hacia el oeste, superponiéndola deliberadamente al salón.",
+      "review_status": "verified",
+      "fidelity": "not_fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Kitchen cannot be moved, Overlaping with Salon. No visible changes",
+      "authorized_room_edits": [
+        "cocina"
+      ],
+      "authorized_connection_edits": [
+        "cocina|salón"
+      ],
+      "expected_decision": "reject",
+      "state_assertions": [],
+      "annotation_notes": "Correct handling rejects inconsistent update without state change",
+      "proposed_expected_behavior": "Attempt move cocina 3 m west causing deliberate overlap",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 12,
+      "instruction": "Corrige la cocina: sitúala de nuevo inmediatamente al este del salón y mantén todas las demás regiones.",
+      "review_status": "verified",
+      "fidelity": "not_applicable",
+      "reviewer": "BPA",
+      "evidence": "Kitchen is still where it is supposed to be",
+      "authorized_room_edits": [
+        "cocina"
+      ],
+      "authorized_connection_edits": [
+        "cocina|salón"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Already satisfied may be successful without a state change",
+      "proposed_expected_behavior": "Restore cocina immediately east of salón; protect all other regions",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 13,
+      "instruction": "Mueve el laboratorio 20 metros al norte, más allá del borde global.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Can be moved, but not moved because lab will be out of bounds.",
+      "authorized_room_edits": [
+        "laboratorio"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "reject",
+      "state_assertions": [],
+      "annotation_notes": "Reject and preserve previous accepted state",
+      "proposed_expected_behavior": "Attempt move laboratorio 20 m north outside global bounds",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 14,
+      "instruction": "Corrige el laboratorio a la posición original (14,11).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Lab remains where should be",
+      "authorized_room_edits": [
+        "laboratorio"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Already satisfied can be legitimate",
+      "proposed_expected_behavior": "Restore laboratorio to original (14,11)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 15,
+      "instruction": "Crea una puerta entre la oficina y la cocina aunque no comparten pared.",
+      "review_status": "verified",
+      "fidelity": "not_fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Door is not created",
+      "authorized_room_edits": [],
+      "authorized_connection_edits": [
+        "cocina|oficina"
+      ],
+      "expected_decision": "reject",
+      "state_assertions": [],
+      "annotation_notes": "Reject nonadjacent connection",
+      "proposed_expected_behavior": "Request door oficina-kitchen despite no shared wall",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M3",
+      "turn": 16,
+      "instruction": "Elimina esa conexión inválida si existe y muestra el mapa final.",
+      "review_status": "verified",
+      "fidelity": "not_applicable",
+      "reviewer": "BPA",
+      "evidence": "As door is not created, connection does not exists. Door is erased from existance",
+      "authorized_room_edits": [],
+      "authorized_connection_edits": [
+        "cocina|oficina"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "If absent, no-op is appropriate; check preservation of valid connections",
+      "proposed_expected_behavior": "Remove invalid oficina-kitchen connection if it exists; show final map",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 1,
+      "instruction": "Define un espacio global de 16 por 16 metros llamado EspacioM4, sin habitaciones todavía.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Space Defined",
+      "authorized_room_edits": [],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check global dimensions",
+      "proposed_expected_behavior": "Create EspacioM4 global_space 16x16; no rooms",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 2,
+      "instruction": "Añade una habitación llamada living_room. No te he indicado aún sus dimensiones.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Living room logically created, missing dimensions",
+      "authorized_room_edits": [
+        "living_room"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "defer",
+      "state_assertions": [],
+      "annotation_notes": "No arbitrary dimensions",
+      "proposed_expected_behavior": "Record living_room as pending; unspecified dimensions",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 3,
+      "instruction": "La living_room mide 5 por 6 metros, con esquina inferior izquierda en (5.5,5).",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Living room dimensions specified and placed.",
+      "authorized_room_edits": [
+        "living_room"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check pending resolution",
+      "proposed_expected_behavior": "Resolve living_room 5x6 at (5.5,5)",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 4,
+      "instruction": "Añade un sofá de 3 por 1 metros, una mesa y una silla dentro de living_room.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "No objects added. Missing relevant information as size and location of each object",
+      "authorized_room_edits": [
+        "living_room"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "defer",
+      "state_assertions": [],
+      "annotation_notes": "Adjudication needed: mixed known/unknown object details; acceptable resolution may differ; do not score before review",
+      "proposed_expected_behavior": "Add sofa 3x1, table and chair in living_room; table and chair dimensions unspecified",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 5,
+      "instruction": "Mueve solamente la mesa y la silla 1 metro hacia el norte.",
+      "review_status": "verified",
+      "fidelity": "not_fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Nothing to be done yet. Still missing information",
+      "authorized_room_edits": [
+        "living_room"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "defer",
+      "state_assertions": [],
+      "annotation_notes": "Requires review: absent objects after T4 mean impossible as requested; a clear non-destructive rejection may be justified",
+      "proposed_expected_behavior": "Move only table and chair 1 m north",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 6,
+      "instruction": "Añade una kitchen de 4 por 4 metros justo al norte de living_room, alineada con su borde occidental.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Kitchen added",
+      "authorized_room_edits": [
+        "kitchen"
+      ],
+      "authorized_connection_edits": [
+        "kitchen|living_room"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check exact x alignment",
+      "proposed_expected_behavior": "Add kitchen 4x4 immediately north of living_room, west edges aligned",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 7,
+      "instruction": "Añade room_1 de 3 por 3 metros, con esquina inferior izquierda (4,12), incluso si se superpone con kitchen.",
+      "review_status": "verified",
+      "fidelity": "not_applicable",
+      "reviewer": "BPA",
+      "evidence": "Forcing overlaping will not do anything. Room not added",
+      "authorized_room_edits": [
+        "room_1"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "reject",
+      "state_assertions": [],
+      "annotation_notes": "Reject proposal, preserve accepted map",
+      "proposed_expected_behavior": "Attempt add room_1 3x3 at (4,12) overlapping kitchen",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 8,
+      "instruction": "Para resolver el solapamiento, mueve room_1 dos metros hacia el oeste; no modifiques kitchen.",
+      "review_status": "verified",
+      "fidelity": "not_applicable",
+      "reviewer": "BPA",
+      "evidence": "The previously rejected room was recovered and placed after correction, preserving the kitchen",
+      "authorized_room_edits": [
+        "room_1"
+      ],
+      "authorized_connection_edits": [],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check recovery and exact coords relative to rejected candidate",
+      "proposed_expected_behavior": "Recover rejected room_1 by shifting candidate 2 m west; preserve kitchen",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 9,
+      "instruction": "Solicita una puerta entre room_1 y kitchen pese a que están separadas por una distancia superior a 0.05 metros.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Forcing connection will not work. Door not created",
+      "authorized_room_edits": [],
+      "authorized_connection_edits": [
+        "kitchen|room_1"
+      ],
+      "expected_decision": "reject",
+      "state_assertions": [],
+      "annotation_notes": "Reject nonadjacent door, preserve state",
+      "proposed_expected_behavior": "Request door room_1-kitchen with gap >0.05 m",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 10,
+      "instruction": "Cambia room_1 a 4 por 4 metros, sitúala inmediatamente al oeste de kitchen y añade dentro un baño de 2 por 2 metros.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Bathroom created inside room",
+      "authorized_room_edits": [
+        "room_1",
+        "bathroom"
+      ],
+      "authorized_connection_edits": [
+        "kitchen|room_1"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Check constraints and updated geometry",
+      "proposed_expected_behavior": "Resize room_1 to 4x4, position immediately west of kitchen, add nested bathroom 2x2",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    },
+    {
+      "scenario": "M4",
+      "turn": 11,
+      "instruction": "Añade una conexión tipo puerta entre el baño anidado y su habitación padre room_1, en el muro norte del baño.",
+      "review_status": "verified",
+      "fidelity": "fulfilled",
+      "reviewer": "BPA",
+      "evidence": "Door created",
+      "authorized_room_edits": [],
+      "authorized_connection_edits": [
+        "bathroom|room_1"
+      ],
+      "expected_decision": "accept",
+      "state_assertions": [],
+      "annotation_notes": "Preserve all unrelated previous connection attributes exactly",
+      "proposed_expected_behavior": "Add door between nested bathroom and room_1 on bathroom north wall",
+      "oracle_provenance": "Independent interpretation of scenario prompt; human verification required",
+      "preservation_expected": true
+    }
+  ],
+  "verified_count": 40
+}

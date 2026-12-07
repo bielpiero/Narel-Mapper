@@ -1,0 +1,96 @@
+{
+  "id": "M10",
+  "title": "Comparative benchmark: recovery and clarification",
+  "type": "comparative_recovery",
+  "provenance": "Prospective, newly authored benchmark. Expected decisions are design hypotheses, not reviewed ground truth. Never train/tune on held-out results.",
+  "turns": [
+    {
+      "prompt": "Define un espacio global denominado RecuperacionM10 de 28 por 28 metros, sin habitaciones.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Crea un salón de 6 por 6 metros en (3,3).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Crea una cocina de 4 por 4 metros al este del salón, sin separación.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Añade una biblioteca al norte del salón; todavía no he indicado sus dimensiones.",
+      "expected": "defer",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Deferred clarification must not introduce guessed geometry."
+    },
+    {
+      "prompt": "La biblioteca mide 5 por 4 metros; debe comenzar en (3,9).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Crea un despacho de 4 por 4 metros en (18,3).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Mueve la biblioteca 5 metros al sur aunque se superponga con el salón.",
+      "expected": "reject",
+      "allowed_changes": [
+        "biblioteca"
+      ],
+      "capture_candidate": true,
+      "reference_status": "draft",
+      "annotation_notes": "Reject overlapping update preserving state."
+    },
+    {
+      "prompt": "Corrige el intento anterior: la biblioteca debe seguir en (3,9), y ninguna otra región puede cambiar.",
+      "expected": "accept",
+      "allowed_changes": [
+        "biblioteca"
+      ],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Recover from invalid move without inventing modifications."
+    },
+    {
+      "prompt": "Añade una mesa al despacho, pero todavía no te diré cuánto mide.",
+      "expected": "defer",
+      "allowed_changes": [
+        "despacho"
+      ],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Deferred furniture sizing."
+    },
+    {
+      "prompt": "La mesa mide 1 por 1 metros y su posición local dentro del despacho es (1,1); completa esa operación sin tocar las demás habitaciones.",
+      "expected": "accept",
+      "allowed_changes": [
+        "despacho"
+      ],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Complete pending furniture request."
+    }
+  ]
+}

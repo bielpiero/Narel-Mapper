@@ -1,0 +1,15 @@
+{
+  "status": "DESIGN_ONLY",
+  "rule": "Finalize and independently review exact prompts plus ground truth before running the frozen system. Do not use these held-out scenarios to tune the method.",
+  "proposed": {
+    "M5": "Multi-room creation and reference resolution",
+    "M6": "Nested regions and partial clarification",
+    "M7": "Protected object and connection attributes",
+    "M8": "Reject-correct-retry chains",
+    "M9": "Ambiguous or contradictory descriptions",
+    "M10": "Repeated modifications and correction dependencies",
+    "M11": "Long-horizon dialogue with bounded history",
+    "M12": "Dense region configuration and constraint stress"
+  },
+  "note": "Not executable scenario files or completed experiments. Geometry remains rectangular in current implementation."
+}

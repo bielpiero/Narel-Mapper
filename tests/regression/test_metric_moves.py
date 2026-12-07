@@ -1,6 +1,6 @@
 """Phase 2.6 regression: exact-metric Spanish directions must be grounded."""
 from copy import deepcopy
-from services.phase23_integrity import concrete_move
+from services.instruction_integrity import concrete_move
 from services.commit_guard import apply_guard
 
 

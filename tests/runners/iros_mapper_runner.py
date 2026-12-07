@@ -1,5 +1,3 @@
-# NAREL_PHASE26_DIAGNOSTICS_V1
-# NAREL_PHASE25_SEMANTIC_CONTRACT_V1
 """NAREL-Mapper / IROS 2027: reproducible conversational pilot runner.
 
 Run inside or beside the checked-out upstream repository. It invokes the ORIGINAL

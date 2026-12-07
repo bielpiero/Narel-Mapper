@@ -1,6 +1,6 @@
 """Offline-only Phase 2 audit. Does not score instruction correctness.
 
-Example: python scripts/phase2_diagnostics.py --runs ../NAREL_Experiments/Phase2
+Example: python scripts/map_diagnostics.py --runs ../NAREL_Experiments/Phase2
 """
 import argparse
 import csv
@@ -38,7 +38,7 @@ def main():
     if not root.is_dir():p.error('No runs folder: '+str(root))
     rows=audit(root)
     if not rows:p.error('No turn JSON found; expected run_XX/MX/turn_YY.json')
-    dest=a.out or root/'phase2_diagnostics.csv'
+    dest=a.out or root/'map_diagnostics.csv'
     with dest.open('w',newline='',encoding='utf-8') as fd:
         w=csv.DictWriter(fd,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
     counts=Counter(r['decision'] for r in rows)

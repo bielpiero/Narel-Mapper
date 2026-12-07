@@ -1,6 +1,6 @@
 from copy import deepcopy
 
-from services.phase27_integrity import preserve_connection_metadata, improve_door_issue
+from services.connection_integrity import preserve_connection_metadata, improve_door_issue
 from services.commit_guard import ValidationIssue, apply_guard, validate_map
 
 

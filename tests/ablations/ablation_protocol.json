@@ -1,0 +1,6 @@
+{
+  "status": "NOT_IMPLEMENTED",
+  "note": "These are planned controlled conditions, not measurements.",
+  "conditions": ["Full frozen system", "Without deterministic commit guard", "Without rejected-proposal recovery", "Without structured map in model context", "Without dialogue history"],
+  "controls": ["Independent end-to-end sessions", "Same predefined evaluation oracle", "Same model/settings", "Separate state per arm", "No post-hoc scenario changes"]
+}

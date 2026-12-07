@@ -1,6 +1,6 @@
 """Phase 2.3 regression checks; never call the language model."""
 from copy import deepcopy
-from services.phase23_integrity import concrete_move, inspect_intent, propose_object_repair
+from services.instruction_integrity import concrete_move, inspect_intent, propose_object_repair
 
 
 def _base():

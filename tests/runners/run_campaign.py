@@ -1,4 +1,3 @@
-# NAREL_PHASE26_DIAGNOSTICS_V1
 """Unified NAREL-Mapper test orchestration. Launch from repository root.
 
 No expensive model calls unless --suite pilot/full/heavy/stress/baselines is selected.

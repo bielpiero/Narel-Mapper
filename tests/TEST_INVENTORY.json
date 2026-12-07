@@ -5,15 +5,15 @@
       "test_incremental_mapper.py",
       "test_incremental_session.py",
       "test_nested_visualizer.py",
-      "test_phase2_candidate.py"
+      "test_candidate_isolation.py"
     ],
     "regression": [
       "test_commit_guard.py",
       "test_extended_validation.py",
-      "test_fase11.py",
+      "test_edit_scope_validation.py",
       "test_nine_turn_sequence.py",
-      "test_phase23_integrity.py",
-      "test_phase24_recovery.py"
+      "test_instruction_integrity.py",
+      "test_correction_recovery.py"
     ],
     "unit": [
       "test_metric_update_compiler.py",
@@ -43,14 +43,14 @@
     "integration\\test_incremental_mapper.py",
     "integration\\test_incremental_session.py",
     "integration\\test_nested_visualizer.py",
-    "integration\\test_phase2_candidate.py",
+    "integration\\test_candidate_isolation.py",
     "regression\\test_commit_guard.py",
     "regression\\test_decision_contract.py",
     "regression\\test_extended_validation.py",
-    "regression\\test_fase11.py",
+    "regression\\test_edit_scope_validation.py",
     "regression\\test_nine_turn_sequence.py",
-    "regression\\test_phase23_integrity.py",
-    "regression\\test_phase24_recovery.py",
+    "regression\\test_instruction_integrity.py",
+    "regression\\test_correction_recovery.py",
     "robustness\\test_invalid_map_contract.py",
     "scalability\\test_synthetic_scaling.py",
     "unit\\test_metric_update_compiler.py",

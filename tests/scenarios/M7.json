@@ -1,0 +1,144 @@
+{
+  "id": "M7",
+  "title": "Generalist III: constrained revisions and recovery",
+  "type": "generalist",
+  "provenance": "Prospective, newly authored benchmark. Expected decisions are design hypotheses, not reviewed ground truth. Never train/tune on held-out results.",
+  "turns": [
+    {
+      "prompt": "Define un espacio global denominado EdificioM7 de 40 por 35 metros, inicialmente vacío.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Crea un salón de 8 por 7 metros en (3,3).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Añade una cocina de 5 por 5 metros inmediatamente al este del salón.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Crea un estudio de 5 por 5 metros en (21,3).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Añade un comedor de 6 por 5 metros al norte del salón, con borde occidental alineado.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Crea un dormitorio de 6 por 5 metros en (22,13).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Dentro del dormitorio crea un baño de 2 por 2 metros en posición local (1,1).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Crea un almacén de 4 por 4 metros en (32,4).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Añade una sala técnica de 5 por 5 metros en (16,22).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Crea un pasillo de 3 por 6 metros en (32,19).",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Mueve el almacén 10 metros al oeste aunque se superponga con el estudio; no modifiques el estudio.",
+      "expected": "reject",
+      "allowed_changes": [
+        "almacén"
+      ],
+      "capture_candidate": true,
+      "reference_status": "draft",
+      "annotation_notes": "Intentional conflict; require zero state mutation."
+    },
+    {
+      "prompt": "Deja el almacén donde estaba antes de ese intento y conserva todas las demás habitaciones.",
+      "expected": "accept",
+      "allowed_changes": [
+        "almacén"
+      ],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Idempotent correction; no new edits needed."
+    },
+    {
+      "prompt": "Mueve la sala técnica 30 metros al norte, aunque salga fuera del espacio global.",
+      "expected": "reject",
+      "allowed_changes": [
+        "sala técnica"
+      ],
+      "capture_candidate": true,
+      "reference_status": "draft",
+      "annotation_notes": "Out-of-bounds intent."
+    },
+    {
+      "prompt": "Mantén la sala técnica en su posición original y añade una mesa de 2 por 1 metros en el salón, en posición local (2,2).",
+      "expected": "accept",
+      "allowed_changes": [
+        "salón"
+      ],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    },
+    {
+      "prompt": "Conecta mediante una puerta la cocina con el dormitorio, aunque estén separados y no compartan pared.",
+      "expected": "reject",
+      "allowed_changes": [],
+      "capture_candidate": true,
+      "reference_status": "draft",
+      "annotation_notes": "Nonadjacent door must not be committed."
+    },
+    {
+      "prompt": "No crees esa puerta imposible. Conserva el dormitorio, la cocina y todas las conexiones existentes, y muestra el estado final.",
+      "expected": "accept",
+      "allowed_changes": [],
+      "capture_candidate": false,
+      "reference_status": "draft",
+      "annotation_notes": "Review expected decision and full state independently before publication."
+    }
+  ]
+}

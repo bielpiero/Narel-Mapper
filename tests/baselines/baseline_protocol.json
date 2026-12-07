@@ -1,0 +1,11 @@
+{
+  "status": "NOT_IMPLEMENTED",
+  "note": "A baseline must perform genuine independent model calls with its own evolving state; fixed-response replay is not end-to-end baseline evidence.",
+  "variants": {
+    "B0_stateless": "No persistent structured state or dialogue history; same prompt and task presentation policy",
+    "B1_history_only": "Dialogue history without authoritative structured map",
+    "B2_structured_memory_unguarded": "Persistent map, no deterministic commit guard; independent conversation",
+    "B3_full": "Frozen NAREL-Mapper with persistent map and guarded commits"
+  },
+  "requirements": ["Same model/version and inference settings", "Same scenarios and predefined oracle", "Each arm evolves its own independent context", "Record failures and effective context length", "Do not infer success from accept"]
+}

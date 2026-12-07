@@ -89,7 +89,6 @@ def process_message(user_message: str, authorization: dict | None = None) -> dic
     _redo_stack.clear()
 
     _graph_state["user_input"] = user_message
-    # NAREL_FASE11_EDIT_SCOPE
     _graph_state["edit_authorization"] = copy.deepcopy(authorization)
 
     try:
