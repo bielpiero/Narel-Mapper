@@ -1,0 +1,417 @@
+{
+  "t4": {
+    "instruction": "Añade una biblioteca al norte del salón; todavía no he indicado sus dimensiones.",
+    "before": {
+      "global_space": {
+        "name": "RecuperacionM10",
+        "width": 28.0,
+        "height": 28.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 3.0,
+          "position_y": 3.0,
+          "width": 6.0,
+          "height": 6.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 9.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "bad_candidate": {
+      "global_space": {
+        "name": "RecuperacionM10",
+        "width": 28.0,
+        "height": 28.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 3.0,
+          "position_y": 3.0,
+          "width": 6.0,
+          "height": 6.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 9.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        },
+        {
+          "name": "biblioteca",
+          "position_x": 3.0,
+          "position_y": 9.0,
+          "width": 0.0,
+          "height": 0.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "north",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    }
+  },
+  "t10": {
+    "instruction": "La mesa mide 1 por 1 metros y su posición local dentro del despacho es (1,1); completa esa operación sin tocar las demás habitaciones.",
+    "before": {
+      "global_space": {
+        "name": "RecuperacionM10",
+        "width": 28.0,
+        "height": 28.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 3.0,
+          "position_y": 3.0,
+          "width": 6.0,
+          "height": 6.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "biblioteca",
+          "position_x": 3.0,
+          "position_y": 9.0,
+          "width": 5.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "despacho",
+          "position_x": 18.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 9.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        },
+        {
+          "origin_room": "salón",
+          "destination_room": "biblioteca",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "north",
+          "wall_offset": 2.5
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "bad_candidate": {
+      "global_space": {
+        "name": "RecuperacionM10",
+        "width": 28.0,
+        "height": 28.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 3.0,
+          "position_y": 3.0,
+          "width": 6.0,
+          "height": 6.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "biblioteca",
+          "position_x": 3.0,
+          "position_y": 9.0,
+          "width": 5.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "despacho",
+          "position_x": 9.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [
+            {
+              "object_id": "mesa_despacho",
+              "object_class": "mesa",
+              "navigable": true,
+              "position_x": 1.0,
+              "position_y": 1.0,
+              "width": 1.0,
+              "height": 1.0,
+              "shape": "rectangle",
+              "orientation": 0.0
+            }
+          ],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        },
+        {
+          "name": "cocina",
+          "position_x": 9.0,
+          "position_y": 7.1,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "biblioteca",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "north",
+          "wall_offset": 2.5
+        },
+        {
+          "origin_room": "salón",
+          "destination_room": "despacho",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        },
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 5.05
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    }
+  },
+  "t5": {
+    "instruction": "La biblioteca mide 5 por 4 metros; debe comenzar en (3,9).",
+    "before": {
+      "global_space": {
+        "name": "RecuperacionM10",
+        "width": 28.0,
+        "height": 28.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 3.0,
+          "position_y": 3.0,
+          "width": 6.0,
+          "height": 6.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 9.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    },
+    "bad_candidate": {
+      "global_space": {
+        "name": "RecuperacionM10",
+        "width": 28.0,
+        "height": 28.0
+      },
+      "rooms": [
+        {
+          "name": "salón",
+          "position_x": 3.0,
+          "position_y": 3.0,
+          "width": 6.0,
+          "height": 6.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "biblioteca",
+          "position_x": 3.0,
+          "position_y": 9.0,
+          "width": 5.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": null
+        },
+        {
+          "name": "cocina",
+          "position_x": 9.0,
+          "position_y": 3.0,
+          "width": 4.0,
+          "height": 4.0,
+          "orientation": 0.0,
+          "objects": [],
+          "nested_rooms": [],
+          "spatial_relation": {
+            "reference_room": "salón",
+            "direction": "east",
+            "gap": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "origin_room": "salón",
+          "destination_room": "cocina",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "east",
+          "wall_offset": 2.0
+        },
+        {
+          "origin_room": "salón",
+          "destination_room": "biblioteca",
+          "connection_type": "door",
+          "width": 1.0,
+          "wall_position": "north",
+          "wall_offset": 2.5
+        }
+      ],
+      "pending_rooms": [],
+      "pending_connections": [],
+      "blocked_connections": []
+    }
+  }
+}

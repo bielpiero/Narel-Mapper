@@ -228,6 +228,9 @@ def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candi
     before = deepcopy(previous_map or {})
     after = deepcopy(candidate_map or {})
     issues = validate_map(after)
+    from services.knowledge_preserving_edits import check_object_completion_scope
+    for code, detail in check_object_completion_scope(instruction, before, after):
+        issues.append(ValidationIssue(code, detail))
     from services.knowledge_scope_guard import check_connection_scope
     for code, detail in check_connection_scope(instruction, before, after):
         issues.append(ValidationIssue(code, detail))

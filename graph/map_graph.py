@@ -190,6 +190,12 @@ def llm_update_map(state: MapState):
     updated_map, _explicit_object_result = repair_explicit_object(previous_map, updated_map, state.get("user_input", ""))
     from services.grounded_edit_integrity import grounded_edit
     updated_map, _grounded_edit_diagnostic = grounded_edit(previous_map, updated_map, state.get("user_input", ""))
+    from services.knowledge_preserving_edits import apply_known_clarification
+    updated_map, _knowledge_edit = apply_known_clarification(previous_map, updated_map, state.get("user_input", ""))
+    if _knowledge_edit.get("kind") == "incomplete_room":
+        resultado_response = "Faltan las dimensiones de la habitación. La región queda pendiente de aclaración."
+    elif _knowledge_edit.get("status") == "applied":
+        resultado_response = "Actualización local aplicada sobre la base de conocimiento aceptada."
     if _grounded_edit_diagnostic.get("status") == "applied":
         resultado_response = "Operación local explícita aplicada y validada sobre el último mapa aceptado."
     updated_connections = list(updated_map.get("connections", []))
@@ -214,6 +220,7 @@ def llm_update_map(state: MapState):
         "raw_llm_candidate": copy.deepcopy(raw_llm_candidate),
         "clamped_move_rooms": [],
         "candidate_forced_errors": candidate_forced_errors,
+        "skip_auto_placement": bool(_knowledge_edit.get("skip_auto_placement")),
     }
 
 
@@ -630,6 +637,10 @@ def auto_place_node(state: MapState) -> MapState:
     position_x/y es la esquina inferior izquierda de cada habitación.
     """
     semantic_map: dict = state.get("semantic_map") or {}
+    if state.get("skip_auto_placement"):
+        history = list(state.get("messages") or [])
+        history = (history + [{"role": "assistant", "content": state.get("agent_response") or ""}])[-settings.MAX_MEMORY_MESSAGES:]
+        return {**state, "messages": history}
     rooms: list = list(semantic_map.get("rooms", []))
     pending_rooms: list = list(semantic_map.get("pending_rooms", []))
     existing_connections: list = list(semantic_map.get("connections", []))
