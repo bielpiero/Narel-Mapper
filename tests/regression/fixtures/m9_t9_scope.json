@@ -1,0 +1,143 @@
+{
+  "instruction": "Conecta mediante una puerta el dormitorio y la oficina, aunque no sean adyacentes.",
+  "prior_state": {
+    "global_space": {
+      "name": "RestriccionesM9",
+      "width": 24.0,
+      "height": 24.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 3.0,
+        "position_y": 3.0,
+        "width": 6.0,
+        "height": 6.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "oficina",
+        "position_x": 15.0,
+        "position_y": 3.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "dormitorio",
+        "position_x": 3.0,
+        "position_y": 13.0,
+        "width": 5.0,
+        "height": 5.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 9.0,
+        "position_y": 3.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  },
+  "post_layout_candidate": {
+    "global_space": {
+      "name": "RestriccionesM9",
+      "width": 24.0,
+      "height": 24.0
+    },
+    "rooms": [
+      {
+        "name": "salón",
+        "position_x": 3.0,
+        "position_y": 3.0,
+        "width": 6.0,
+        "height": 6.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "oficina",
+        "position_x": 15.0,
+        "position_y": 3.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "dormitorio",
+        "position_x": 3.0,
+        "position_y": 19.0,
+        "width": 5.0,
+        "height": 5.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": null
+      },
+      {
+        "name": "cocina",
+        "position_x": 9.0,
+        "position_y": 3.0,
+        "width": 4.0,
+        "height": 4.0,
+        "orientation": 0.0,
+        "objects": [],
+        "nested_rooms": [],
+        "spatial_relation": {
+          "reference_room": "salón",
+          "direction": "east",
+          "gap": 0.0
+        }
+      }
+    ],
+    "connections": [
+      {
+        "origin_room": "salón",
+        "destination_room": "cocina",
+        "connection_type": "door",
+        "width": 1.0,
+        "wall_position": "east",
+        "wall_offset": 2.0
+      }
+    ],
+    "pending_rooms": [],
+    "pending_connections": [],
+    "blocked_connections": []
+  }
+}
