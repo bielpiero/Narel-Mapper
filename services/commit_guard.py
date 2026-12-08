@@ -228,6 +228,9 @@ def apply_guard(previous_map: dict | None, candidate_map: dict | None, raw_candi
     before = deepcopy(previous_map or {})
     after = deepcopy(candidate_map or {})
     issues = validate_map(after)
+    from services.local_edit_contract import check_local_edit
+    for code, detail in check_local_edit(instruction, after):
+        issues.append(ValidationIssue(code, detail))
     from services.explicit_object_integrity import guard_explicit_object
     for code, detail in guard_explicit_object(instruction, after):
         issues.append(ValidationIssue(code, detail))

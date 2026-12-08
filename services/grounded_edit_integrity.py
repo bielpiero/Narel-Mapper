@@ -49,7 +49,7 @@ def room(name, w, h, x, y):
 def _spec(instruction):
     """Return a narrow edit plan; never guess unspecified dimensions/position."""
     s = (instruction or '').strip()
-    m = re.search(rf'\bdentro\s+de\s+(?:la|el)\s+(?P<parent>{NAME})\s*,\s*crea\s+(?:una?|el|la)\s+(?P<child>{NAME})\s+de\s+{SIZE}\s+con\s+{LOCAL}', s, re.I)
+    m = re.search(rf'\bdentro\s+(?:de\s+(?:la|el)|del)\s+(?P<parent>{NAME})\s*,?\s*crea\s+(?:una?|el|la)\s+(?P<child>{NAME})\s+de\s+{SIZE}\s+(?:con\s+|en\s+)?{LOCAL}', s, re.I)
     if m:
         return {'op': 'add_nested', 'parent':m['parent'], 'name':m['child'], 'w':number(m['w']), 'h':number(m['h']), 'x':number(m['x']), 'y':number(m['y'])}
     m = re.search(rf'\bcambia\s+(?:la|el)\s+(?P<child>{NAME})\s+de\s+(?:la|el)\s+(?P<parent>{NAME})\s+para\s+que\s+mida\s+{SIZE}\s*;\s*conserva\s+su\s+{LOCAL}', s, re.I)
