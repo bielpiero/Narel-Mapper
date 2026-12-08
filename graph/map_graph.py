@@ -188,6 +188,10 @@ def llm_update_map(state: MapState):
     from services.explicit_object_integrity import preserve_unrelated_relations, repair_explicit_object
     updated_map = preserve_unrelated_relations(previous_map, updated_map, state.get("user_input", ""))
     updated_map, _explicit_object_result = repair_explicit_object(previous_map, updated_map, state.get("user_input", ""))
+    from services.grounded_edit_integrity import grounded_edit
+    updated_map, _grounded_edit_diagnostic = grounded_edit(previous_map, updated_map, state.get("user_input", ""))
+    if _grounded_edit_diagnostic.get("status") == "applied":
+        resultado_response = "Operación local explícita aplicada y validada sobre el último mapa aceptado."
     updated_connections = list(updated_map.get("connections", []))
     updated_blocked = _normalize_blocked_pairs(updated_map.get("blocked_connections", []))
 
